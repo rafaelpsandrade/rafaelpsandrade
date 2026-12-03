@@ -6,7 +6,7 @@
   <a href="#formação-complementar">Formação</a>
 </p>
 
-Este é meu portfólio de desenvolvimento de software. Aqui você encontra o estudo de caso de um projeto para cliente e um trabalho acadêmico em equipe com código e testes.
+Este é meu portfólio de desenvolvimento de software. Aqui você encontra o estudo de caso do FlowAct, dois projetos em Java e o MiniLang, desenvolvido em equipe na graduação.
 
 ## Linguagens e tecnologias
 
@@ -41,7 +41,7 @@ Uso **ChatGPT e Codex** para automatizar tarefas repetitivas, refatorar e revisa
 | [Stock Ledger](https://github.com/rafaelpsandrade/stock-ledger) | API REST com Java 21, Spring Boot, Spring JDBC e Flyway. Registra movimentações de estoque com idempotência e impede que retiradas simultâneas consumam o mesmo saldo. |
 | [Reconciliador](https://github.com/rafaelpsandrade/reconciliador) | Aplicação de linha de comando com Picocli e Apache Commons CSV. Concilia pagamentos com `BigDecimal`, identifica divergências e gera um relatório CSV. |
 
-Os dois projetos incluem testes e exemplos de execução. [Ver a coleção Java](projetos-java/)
+Os dois projetos incluem testes e exemplos de execução em seus próprios repositórios.
 
 ### MiniLang · Compilador e interpretador didático
 
@@ -88,6 +88,17 @@ Desenvolvi um piloto web para centralizar as solicitações de marketing de um c
 Recriei o layout e os fluxos do piloto em uma demo independente. O frontend em HTML, CSS e JavaScript roda no **Cloudflare Pages**. O **Supabase Auth** abre uma sessão de visitante, e as operações gravam um cenário fictício no **PostgreSQL**, com isolamento por visitante via RLS.
 
 Em **Roteiro da demo**, você pode trocar de perfil, acompanhar uma solicitação até a entrega e testar regras de produção, orçamento e acesso. Os papéis internos são fictícios.
+
+##### Telas da demonstração
+
+**Painel de operação** — Indicadores de produção, aprovações pendentes e próximas entregas.
+
+[![Painel do FlowAct com demandas por etapa e próximas entregas](assets/flowact/painel.webp)](assets/flowact/painel.webp)
+
+| Aprovação de demanda | Controle de orçamento |
+| --- | --- |
+| [![Demanda fictícia com fases concluídas e ações de aprovação ou devolução](assets/flowact/aprovacao.webp)](assets/flowact/aprovacao.webp) | [![Orçamento mensal fictício com valores reservados e saldo disponível](assets/flowact/orcamento.webp)](assets/flowact/orcamento.webp) |
+| A gerência acompanha as etapas concluídas e pode aprovar o material ou devolver para ajustes. | O módulo mostra os valores reservados por campanha e o saldo disponível do mês. |
 
 [Experimentar a demonstração online](https://flowact-portfolio.pages.dev/)
 
