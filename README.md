@@ -25,6 +25,11 @@ Este é meu portfólio de desenvolvimento de software. Aqui você encontra o est
 
 ### Ferramentas de desenvolvimento
 
+<p>
+  <a href="https://chatgpt.com/" title="ChatGPT"><img src="https://chatgpt.com/cdn/assets/startup-v2/optimized/assets/favicon-48x48.7d42b2e65f.png" width="36" height="36" alt="ChatGPT"></a> &nbsp;
+  <a href="https://openai.com/codex/" title="Codex"><img src="https://raw.githubusercontent.com/backnotprop/orchestrator/583acf4b469b91131f96ae2136797749c788b4c7/assets/providers/codex-icon-light.png" width="36" height="36" alt="Codex"></a>
+</p>
+
 Uso **ChatGPT e Codex** para automatizar tarefas repetitivas, refatorar e revisar código, criar testes automatizados e elaborar documentação técnica. Valido as mudanças executando os testes e conferindo as regras de negócio.
 
 ## Projetos em destaque
