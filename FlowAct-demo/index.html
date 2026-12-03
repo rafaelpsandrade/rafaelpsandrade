@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Demonstração independente de um fluxo de demandas de marketing, com dados fictícios.">
-<title>FlowAct Demo | Demandas de marketing</title>
+<meta name="description" content="Conheça os módulos e as regras de operação do FlowAct em um cenário fictício para portfólio.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>FlowAct Demo | Operação de marketing</title>
 <style>
   :root {
     color-scheme: light;
@@ -87,11 +88,10 @@
   .metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 1rem; }
   .metric, .panel, .column, .comparison article { border: 1px solid var(--border); border-radius: .875rem; background: var(--white); padding: 1rem; }
   .metric { position: relative; display: grid; grid-template-rows: auto 1fr; row-gap: .35rem; min-height: 6.4rem; padding-top: 2.6rem; }
-  .metric dt { color: var(--muted); font-size: .875rem; grid-row: 2; }
-  .metric dd { font-size: 1.65rem; line-height: 1.2; font-weight: 650; grid-row: 1; }
+  .metric strong { font-size: 1.65rem; line-height: 1.2; }
   .metric .nav-icon { position: absolute; top: .75rem; left: 1rem; padding: .18rem .4rem; background: #edf0ff; color: var(--blue); border-radius: .4rem; }
   .metric.emphasized { background: var(--navy); color: #fff; border-color: var(--navy); }
-  .metric.emphasized dt { color: #d8dfff; }
+  .metric.emphasized .metric-label { color: #d8dfff; }
   .metric.emphasized .nav-icon { background: #213878; color: #dfff7f; }
   .dashboard-grid, .comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .panel h3 { padding-bottom: .75rem; border-bottom: 1px solid var(--border); }
@@ -114,10 +114,6 @@
   .ticket button { width: 100%; text-align: left; margin-top: .65rem; font-size: .875rem; }
   .ticket small:first-child { display: block; margin-bottom: .3rem; }
   .board.list-view { grid-template-columns: minmax(0, 1fr); overflow: visible; }
-  .list-view .column { min-height: 0; }
-  .list-view .ticket { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; align-items: start; }
-  .list-view .ticket button { width: auto; grid-column: 2; grid-row: 2; margin: 0; }
-  .comparison p { margin-top: .5rem; }
   dialog { width: min(36rem, calc(100% - 2rem)); padding: 1.3rem; color: inherit; background: var(--white); border: 1px solid var(--border); border-radius: 1rem; }
   dialog::backdrop { background: #071a536b; }
   form label { display: grid; gap: .3rem; margin: .8rem 0; }
@@ -141,377 +137,1170 @@
     .profile div { display: none; }
     .search { width: 100%; order: 3; }
     .dashboard-grid, .comparison { grid-template-columns: 1fr; }
-    .list-view .ticket { grid-template-columns: 1fr; }
-    .list-view .ticket button { grid-column: auto; grid-row: auto; margin-top: .35rem; }
+      }
+  .metric { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+  .metric-label { color: var(--muted); font-size: .875rem; }
+  .metric.emphasized:hover { background: #10266c; color: white; }
+  .topbar .profile { border: 0; text-align: left; }
+  .profile div { display: block; }
+  .search { margin: 0; }
+  .nav-badge { margin-left: auto; background: var(--lime); color: var(--navy); padding: .12rem .45rem; border-radius: 1rem; }
+  .stack { display: grid; align-content: start; gap: 1rem; }
+  .section-gap { margin: 1rem 0; }
+  .panel-body { padding-top: .75rem; }
+  .panel-body > p + p { margin-top: .4rem; }
+  .panel-body > button { margin-top: .75rem; }
+  .page-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: end; gap: .7rem; margin: .75rem 0; }
+  .fields label { margin: 0; min-width: 0; }
+  .fields input:not([type=checkbox]), .fields select, .fields textarea { min-width: 0; width: 100%; }
+  .fields fieldset { min-width: 0; grid-column: 1 / -1; border: 1px solid var(--border); border-radius: .75rem; }
+  .fields legend { padding-inline: .35rem; font-weight: 650; }
+  .fields .form-end { display: flex; justify-content: flex-end; grid-column: 1 / -1; }
+  .fields .checkbox { display: flex; align-items: center; min-height: 2.5rem; }
+  input[type=checkbox] { min-height: 0; }
+  .filter-fields { padding: .75rem; border: 1px solid var(--border); background: white; border-radius: .75rem; grid-template-columns: repeat(auto-fit,minmax(10rem,1fr)); }
+  .mini-form { display: inline-block; margin: .3rem 0; }
+  .demand-row { grid-template-columns: minmax(0,1fr) auto auto; }
+  .demand-row strong { display: block; }
+  .ticket { display: block; width: 100%; text-align: left; }
+  .ticket .ticket-footer { display: block; color: var(--muted); margin-top: .35rem; font-size: .875rem; }
+  .ticket .muted { font-size: .875rem; }
+  .chip { display: inline-block; font-size: .825rem; width: fit-content; line-height: 1.25; }
+  .chip[data-status=concluida], .chip[data-status=ativo], .chip[data-status=entregue], .chip[data-status=aprovada] { background: #eef9d4; color: #385300; }
+  .chip[data-status=pendente], .chip[data-status=aprovacao], .chip[data-status=complemento] { background: #fff0d2; color: #795000; }
+  .chip[data-status=recusada], .chip[data-status=cancelada], .chip[data-status=inativo] { background: #fce7ed; color: #9d2342; }
+  .event { padding: .7rem 0; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+  .event:last-child { border-bottom: 0; }
+  .inline { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+  .disclosure { border: 1px solid var(--border); border-radius: .55rem; padding: .55rem .7rem; margin-top: .65rem; overflow: hidden; }
+  .disclosure summary { cursor: pointer; font-weight: 650; }
+  .empty { padding: .5rem 0; }
+  .pre-wrap { white-space: pre-wrap; }
+  .url { overflow-wrap: anywhere; }
+  .warning { color: #7c4b00; font-weight: 650; }
+  .error { color: #a21b39 !important; }
+  #dialog-error { margin: .55rem 0; }
+  .dialog-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: .65rem; margin-bottom: .6rem; }
+  dialog { max-height: 85vh; }
+  @media (max-width: 780px) {
+    .side-bottom { display: flex; flex-wrap: wrap; grid-column: 1 / -1; margin: 0; }
+    .menu button { min-height: 2.25rem; }
   }
+  @media (max-width: 560px) {
+    .fields { grid-template-columns: 1fr; }
+    .demand-row { grid-template-columns: 1fr auto; }
+    .demand-row > div { grid-column: 1 / -1; }
+  }
+  @media (min-width: 781px) {
+    .layout.compact-menu { grid-template-columns: 76px minmax(0,1fr); }
+    .compact-menu .sidebar .nav-label, .compact-menu .sidebar .nav-badge, .compact-menu .organization { display: none; }
+    .compact-menu .menu button, .compact-menu .side-bottom button { justify-content: center; }
+    .compact-menu .brand { font-size: 1.2rem; }
+  }
+  @media (max-width: 780px) { .collapse-toggle { display: none !important; } }
 </style>
 </head>
 <body>
 <div class="environment"><strong>FlowAct · Demonstração</strong> &nbsp;·&nbsp; Ambiente com dados fictícios</div>
 <div class="layout">
   <aside class="sidebar" aria-label="Menu principal">
-    <button class="brand" type="button" data-page="dashboard" aria-label="FlowAct, ir para o dashboard">flow<span>act</span></button>
+    <button class="brand" type="button" data-command="page" data-value="dashboard" aria-label="FlowAct, ir para o dashboard">flow<span>act</span></button>
     <div class="organization">
       <span class="avatar" aria-hidden="true">FA</span>
-      <div><b>Organização Demo</b><small>Organização</small></div>
+      <div><b>Instituto Horizonte</b><small>Organização fictícia</small></div>
     </div>
-    <nav class="menu" aria-label="Módulos">
-      <button type="button" data-page="dashboard" aria-current="page"><span class="nav-icon" aria-hidden="true">▦</span> Dashboard</button>
-      <button type="button" data-page="requests"><span class="nav-icon" aria-hidden="true">▤</span> Solicitações</button>
-      <button type="button" data-page="demands"><span class="nav-icon" aria-hidden="true">▥</span> Demandas</button>
-      <button type="button" data-page="case"><span class="nav-icon" aria-hidden="true">ⓘ</span> Sobre a demo</button>
-    </nav>
+    <nav class="menu" id="side-nav" aria-label="Módulos"></nav>
     <div class="side-bottom">
-      <button type="button" id="restore"><span class="nav-icon" aria-hidden="true">↺</span> Restaurar exemplos</button>
+      <button type="button" data-command="profiles" aria-label="Trocar perfil"><span class="nav-icon" aria-hidden="true">♙</span> <span class="nav-label">Trocar perfil</span></button>
+      <button type="button" data-command="logout" aria-label="Sair do perfil"><span class="nav-icon" aria-hidden="true">◌</span> <span class="nav-label">Sair do perfil</span></button>
+      <button type="button" class="collapse-toggle" data-command="collapse" aria-label="Recolher menu" aria-controls="side-nav" aria-expanded="true"><span class="nav-icon" aria-hidden="true">≡</span> <span class="nav-label">Recolher menu</span></button>
+      <button type="button" data-command="reset" aria-label="Restaurar cenário"><span class="nav-icon" aria-hidden="true">↺</span> <span class="nav-label">Restaurar cenário</span></button>
     </div>
   </aside>
-
   <div class="workspace">
     <header class="topbar">
       <h1 id="page-title">Dashboard</h1>
-      <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar demanda por título ou protocolo" aria-label="Buscar demanda por título ou protocolo"></label>
-      <div class="profile"><span class="avatar" aria-hidden="true">VD</span><div><b>Visitante Demo</b><small>Equipe</small></div></div>
+      <form class="search" id="search-form" data-action="search">
+        <span aria-hidden="true">⌕</span><input id="quick-search" name="search" type="search" placeholder="Buscar demanda por título ou protocolo" aria-label="Buscar demanda por título ou protocolo">
+      </form>
+      <button type="button" data-command="refresh" aria-label="Atualizar cenário" title="Atualizar cenário">↻</button>
+      <button type="button" class="profile" data-command="profiles" aria-label="Trocar perfil da demonstração">
+        <span class="avatar" id="profile-avatar" aria-hidden="true">FA</span>
+        <div><b id="profile-name">Visitante Demo</b><small id="profile-role">Demonstração</small></div>
+      </button>
     </header>
-
     <main>
       <p role="status" id="notice"></p>
-      <section id="dashboard" aria-labelledby="dashboard-title">
-        <div class="page-heading">
-          <div><h2 id="dashboard-title">Olá, visitante!</h2><p class="intro">Acompanhe a operação de marketing da organização demo.</p></div>
-          <button type="button" class="primary" id="new-request">+ Nova solicitação</button>
-        </div>
-        <dl class="metrics" aria-label="Indicadores">
-          <div class="metric emphasized"><dt><span class="nav-icon" aria-hidden="true">▤</span>Solicitações recebidas</dt><dd data-metric="received">0</dd></div>
-          <div class="metric"><dt><span class="nav-icon" aria-hidden="true">▥</span>Demandas em produção</dt><dd data-metric="production">0</dd></div>
-          <div class="metric"><dt><span class="nav-icon" aria-hidden="true">◷</span>Aguardando aprovação</dt><dd data-metric="review">0</dd></div>
-          <div class="metric"><dt><span class="nav-icon" aria-hidden="true">✓</span>Publicação / entrega</dt><dd data-metric="publication">0</dd></div>
-          <div class="metric"><dt><span class="nav-icon" aria-hidden="true">✓</span>Entregues</dt><dd data-metric="delivered">0</dd></div>
-          <div class="metric"><dt><span class="nav-icon" aria-hidden="true">⚑</span>Encerradas</dt><dd data-metric="closed">0</dd></div>
-          <div class="metric"><dt><span class="nav-icon" aria-hidden="true">▦</span>Total de demandas</dt><dd data-metric="total">0</dd></div>
-          <div class="metric"><dt><span class="nav-icon" aria-hidden="true">✓</span>Aprovadas</dt><dd data-metric="approved">0</dd></div>
-        </dl>
-        <div class="dashboard-grid">
-          <article class="panel">
-            <h3>Demandas por etapa</h3>
-            <div id="stage-summary"></div>
-            <button type="button" class="open-board" data-page="demands">Ver quadro</button>
-          </article>
-          <article class="panel"><h3>Aguardando aprovação</h3><div id="review-summary"></div></article>
-        </div>
-      </section>
-
-      <section id="workflow" aria-labelledby="board-title" hidden>
-        <div class="page-heading">
-          <div><h2 id="board-title" tabindex="-1">Demandas</h2><p class="intro">Acompanhe a operação por etapa e avance os cartões no fluxo.</p></div>
-          <button type="button" class="primary" id="new-from-board">+ Nova solicitação</button>
-        </div>
-        <div class="section-tools">
-          <div class="view-toggle" role="group" aria-label="Visualização">
-            <button id="view-kanban" type="button" aria-pressed="true">Kanban</button>
-            <button id="view-list" type="button" aria-pressed="false">Lista</button>
-          </div>
-          <label>Equipe <select id="filter"><option value="">Todas</option><option>Conteúdo</option><option>Design</option><option>Comunicação</option></select></label>
-        </div>
-        <div class="board" id="board"></div>
-      </section>
-
-      <section id="case" aria-labelledby="case-title" hidden>
-        <div class="page-heading"><h2 id="case-title">Do projeto para cliente à demonstração</h2></div>
-        <div class="comparison">
-          <article><h3>Piloto para cliente</h3><p class="muted">O piloto reuniu solicitações de marketing, produção e aprovações. O trabalho incluiu cadastro de usuários, perfis de acesso e armazenamento em banco de dados.</p></article>
-          <article><h3>Demo de portfólio</h3><p class="muted">Recriei a navegação, o dashboard e o quadro de demandas da interface final. Os registros são fictícios e as alterações ficam no navegador.</p></article>
-        </div>
-        <p style="margin-top: 1rem"><button type="button" data-restore>Restaurar exemplos</button></p>
-      </section>
+      <div id="page-content" tabindex="-1"></div>
+      <noscript><p>Ative JavaScript para explorar a operação fictícia.</p></noscript>
     </main>
   </div>
 </div>
-
-<dialog id="request-dialog" aria-labelledby="dialog-title">
-  <form id="request-form">
-    <h2 id="dialog-title">Nova solicitação</h2>
-    <p class="muted">Use informações fictícias.</p>
-    <label>Título <input name="title" maxlength="80" required autofocus></label>
-    <label>Equipe
-      <select name="team" required>
-        <option value="">Selecione</option><option>Conteúdo</option><option>Design</option><option>Comunicação</option>
-      </select>
-    </label>
-    <label>Descrição <textarea name="description" rows="3" maxlength="180" required></textarea></label>
-    <div class="actions">
-      <button type="button" id="cancel-request">Cancelar</button>
-      <button type="submit" class="primary">Criar solicitação</button>
-    </div>
-  </form>
+<dialog id="demo-dialog" aria-labelledby="dialog-title">
+  <div class="dialog-heading"><h2 id="dialog-title">Demonstração</h2><button type="button" data-command="closeDialog">Fechar</button></div>
+  <p id="dialog-error" role="alert"></p>
+  <div id="dialog-content"></div>
 </dialog>
-<dialog id="restore-dialog" aria-labelledby="restore-title">
-  <form method="dialog">
-    <h2 id="restore-title">Restaurar exemplos?</h2>
-    <p class="muted">Suas alterações nesta demonstração serão descartadas.</p>
-    <div class="actions">
-      <button value="cancel" autofocus>Cancelar</button>
-      <button class="primary" value="restore">Restaurar</button>
-    </div>
-  </form>
-</dialog>
-
 <script>
-  const stages = [
-    { label: "Solicitações", action: "Iniciar produção" },
-    { label: "Em produção", action: "Enviar para aprovação" },
-    { label: "Aprovação", action: "Aprovar" },
-    { label: "Publicação", action: "Marcar como entregue" },
-    { label: "Entregues", action: "Encerrar" },
-    { label: "Encerradas" },
-  ];
-  const samples = [
-    { id: "sample-1", title: "Cartaz da feira de leitura", team: "Design", description: "Criar uma peça para divulgação no mural.", stage: 0 },
-    { id: "sample-2", title: "Newsletter de dezembro", team: "Conteúdo", description: "Preparar a edição com a agenda do mês.", stage: 1 },
-    { id: "sample-3", title: "Convite para oficina", team: "Comunicação", description: "Revisar o texto e as instruções de inscrição.", stage: 2 },
-    { id: "sample-4", title: "Identidade do boletim", team: "Design", description: "Publicar o modelo de capa aprovado.", stage: 3 },
-    { id: "sample-5", title: "Guia da oficina", team: "Comunicação", description: "Material entregue à equipe de organização.", stage: 4 },
-    { id: "sample-6", title: "Comunicado mensal", team: "Conteúdo", description: "Revisão e publicação concluídas.", stage: 5 },
-  ];
-  const storageKey = "flowact-demo-portfolio-v1";
-  const board = document.querySelector("#board");
-  const boardTitle = document.querySelector("#board-title");
-  const search = document.querySelector("#search");
-  const pageTitle = document.querySelector("#page-title");
-  const pages = {
-    dashboard: { title: "Dashboard", section: "#dashboard" },
-    requests: { title: "Solicitações", section: "#workflow" },
-    demands: { title: "Demandas", section: "#workflow" },
-    case: { title: "Sobre a demo", section: "#case" },
-  };
-  let page = "dashboard";
-  let view = "kanban";
-  const filter = document.querySelector("#filter");
-  const notice = document.querySelector("#notice");
-  const requestDialog = document.querySelector("#request-dialog");
-  const restoreDialog = document.querySelector("#restore-dialog");
-  const form = document.querySelector("#request-form");
-  const initialRecords = () => samples.map(record => ({ ...record }));
+(() => {
+"use strict";
 
-  function readRecords() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(storageKey));
-      if (Array.isArray(saved) && saved.every(record =>
-        record && ["id", "title", "team", "description"].every(key => typeof record[key] === "string") &&
-        Number.isInteger(record.stage) && stages[record.stage]
-      )) return saved;
-    } catch {
-      // The example board can run when storage is blocked.
-    }
-    return initialRecords();
+const types = {
+  vaga: ["Divulgação de vaga", [[1,"Texto e legenda"],[2,"Arte da vaga"]]],
+  arte: ["Criação de arte", [[1,"Criação da arte"],[2,"Revisão de texto"]]],
+  video: ["Produção de vídeo", [[1,"Roteiro"],[1,"Pré-produção"],[2,"Gravação"],[3,"Edição"]]],
+  evento: ["Cobertura de evento", [[1,"Pré-produção"],[2,"Cobertura"],[3,"Fotos"],[3,"Vídeo"]]],
+  campanha: ["Campanha de marketing", [[1,"Planejamento"],[2,"Criativos"]]],
+  outros: ["Outros materiais", [[1,"Produção"]]],
+};
+const briefFields = {
+  vaga: [["vaga","Nome da vaga"],["coop","Organização responsável"],["cidade","Cidade e estado"],["qtd","Quantidade de vagas","count"],["resp","Responsabilidades","area"],["formacao","Formação necessária","area"],["dif","Diferenciais esperados","area"],["area","Área de atuação","text",false],["espec","Especialização","text",false],["conselho","Registro no conselho","text",false],["horario","Disponibilidade","text",false],["curriculo","Orientações para envio de currículos","text",false],["prazo","Prazo para divulgação","date",false],["info","Informações adicionais","area",false]],
+  arte: [["formato","Formato",["Feed","Story","Carrossel","Banner","Impresso","Apresentação"]],["canais","Canais","text",false],["texto","Texto da peça","area"],["publico","Público"]],
+  video: [["objetivo","Objetivo","area"],["formato","Formato",["Vertical 9:16","Horizontal 16:9","Quadrado 1:1"]],["duracao","Duração",["Até 30 s","Até 60 s","Até 90 s","Mais de 90 s"],false],["local","Local","text",false],["pessoas","Pessoas que aparecem","text",false]],
+  evento: [["evento","Evento"],["data","Data","date"],["horario2","Horário","text",false],["local","Local"],["cobertura","Tipo de cobertura",["Fotos","Vídeo","Fotos e vídeo","Stories ao vivo"]]],
+  campanha: [["objetivo","Objetivo","area"],["publico","Público"],["periodo","Período","text",false],["canais","Canais","text",false]],
+  outros: [],
+};
+const names = {
+  admin:"Administrador", gerente:"Gerência", equipe:"Equipe", solicitante:"Solicitante", ativo:"Ativo",
+  inativo:"Inativo", pendente:"Pendente", recusado:"Recusado", recebida:"Recebida", complemento:"Aguardando complemento",
+  producao:"Em produção", aprovacao:"Aguardando aprovação", publicacao:"Em publicação", entregue:"Entregue",
+  concluida:"Concluída", cancelada:"Cancelada", recusada:"Recusada", aprovada:"Aprovada", no_ar:"No ar",
+  conferencia:"Em conferência", encerrada:"Encerrada", baixa:"Baixa", normal:"Normal", alta:"Alta", urgente:"Urgente",
+  unidade:"Unidade", sede:"Sede", filial:"Filial", setor:"Setor", new:"Contratação", change:"Alteração", cancel:"Cancelamento",
+};
+const columns = [
+  ["Solicitações",["recebida","complemento"]], ["Em produção",["producao"]], ["Aprovação",["aprovacao"]],
+  ["Publicação",["publicacao"]], ["Entregues",["entregue"]], ["Encerradas",["concluida","recusada","cancelada"]],
+];
+const priorities = ["baixa","normal","alta","urgente"];
+const intake = ["recebida","complemento"];
+const execution = ["producao","aprovacao","publicacao","entregue"];
+const terminal = ["concluida","recusada","cancelada"];
+const moneyFormat = new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
+const money = cents => moneyFormat.format(cents / 100);
+const today = () => new Date().toLocaleDateString("sv-SE",{timeZone:"America/Sao_Paulo"});
+const offset = days => {
+  const from = new Date(today() + "T12:00:00Z");
+  from.setUTCDate(from.getUTCDate() + days);
+  return from.toISOString().slice(0,10);
+};
+const period = date => date.slice(0,7);
+const closed = campaign => ["encerrada","cancelada"].includes(campaign.status);
+const sum = (items, field) => items.reduce((total,item) => total + item[field],0);
+const label = key => names[key] || key;
+const isAdminRole = role => ["admin","gerente"].includes(role);
+const admin = actor => isAdminRole(actor?.role) && actor.status === "ativo" && actor.confirmed;
+const traffic = actor => actor?.role === "equipe" && actor.status === "ativo" && actor.traffic;
+const subAccess = actor => admin(actor) || (actor?.role === "equipe" && actor.status === "ativo" && actor.subscriptions);
+const match = (list,id) => list.find(item => item.id === id);
+const enabledPerson = actor => actor?.status === "ativo" && actor.confirmed;
+const versionKey = "flowact-demo-completa-v1";
+const allowedEmail = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@(?:[a-z0-9-]+\.)*(?:example\.(?:com|org|net)|[a-z0-9-]+\.(?:test|invalid|example))$/i;
+const demoPassword = "FlowAct-Demo!26";
+const metricKeys = {reach:"Alcance",impressions:"Impressões",clicks:"Cliques",leads:"Leads",applications:"Currículos"};
+function requireRule(test,message) { if (!test) throw new Error(message); }
+function val(value,max=8000,required=false) {
+  const clean = String(value ?? "").trim();
+  requireRule(clean.length <= max && (!required || clean.length > 0),required ? "Preencha os campos obrigatórios dentro do limite indicado." : "Texto acima do limite.");
+  return clean;
+}
+function choice(value,options,message="Seleção inválida.") {
+  requireRule(options.includes(value),message);
+  return value;
+}
+function integer(value,min=0,max=100000000000) {
+  const number = Number(value);
+  requireRule(value !== "" && value !== undefined && Number.isSafeInteger(number) && number >= min && number <= max,"Número fora do limite permitido.");
+  return number;
+}
+function cents(value,optionalZero=false) {
+  const raw = String(value);
+  requireRule(/^\d{1,10}(?:\.\d{1,2})?$/.test(raw),"Informe um valor com até duas casas decimais.");
+  return integer(Math.round(Number(raw)*100),optionalZero ? 0 : 1);
+}
+function date(value,max) {
+  const raw = String(value ?? "");
+  requireRule(/^\d{4}-\d{2}-\d{2}$/.test(raw),"Informe uma data válida.");
+  const parsed = new Date(raw + "T00:00:00Z");
+  requireRule(Number.isFinite(parsed.getTime()) && parsed.toISOString().startsWith(raw) && (!max || raw <= max),"Data inválida ou futura.");
+  return raw;
+}
+function month(value) {
+  requireRule(/^\d{4}-(0[1-9]|1[0-2])$/.test(value),"Informe um mês válido.");
+  return value;
+}
+function https(value,required=false) {
+  const url = val(value,2000,required);
+  if (url) {
+    let parsed;
+    try { parsed = new URL(url); } catch { throw new Error("Informe um link HTTPS válido."); }
+    requireRule(parsed.protocol === "https:" && !/\s/.test(url) && !parsed.username && !parsed.password,"Informe um link HTTPS válido.");
   }
-
-  let records = readRecords();
-
-  function showPage(nextPage) {
-    page = nextPage;
-    const { title, section } = pages[page];
-    pageTitle.textContent = title;
-    for (const id of new Set(Object.values(pages).map(item => item.section))) {
-      document.querySelector(id).hidden = id !== section;
-    }
-    for (const item of document.querySelectorAll(".menu [data-page]")) {
-      if (item.dataset.page === page) item.setAttribute("aria-current", "page");
-      else item.removeAttribute("aria-current");
-    }
-    if (section === "#workflow") boardTitle.textContent = title;
-    notice.textContent = "";
-    render();
+  return url;
+}
+function email(value) {
+  const address = val(value,254,true).toLowerCase();
+  requireRule(allowedEmail.test(address),"Use um endereço fictício, por exemplo nome@flowact.test.");
+  return address;
+}
+function audit(s,actor,action,target,note="") {
+  s.audit.unshift({actor:actor.id,action,target,note,at:new Date().toISOString()});
+}
+function notice(s,id,text,demand="") {
+  if (id) s.notices.unshift({id:++s.sequence,recipient:id,text,demand,read:false,at:new Date().toISOString()});
+}
+function track(s,actor,demand,action,note="") {
+  demand.events.push({actor:actor.id,action,note,at:new Date().toISOString()});
+  for (const recipient of new Set([demand.requester,demand.assignee])) {
+    if (recipient !== actor.id) notice(s,recipient,demand.code + " · " + action,demand.id);
   }
-
-  function protocol(index) {
-    return "FA-" + String(index + 1).padStart(3, "0");
-  }
-
-  function fillDashboard() {
-    const counts = stages.map((_, stage) => records.filter(record => record.stage === stage).length);
-    const [received, production, reviewCount, publication, delivered, closed] = counts;
-    const metrics = { received, production, review: reviewCount, publication, delivered, closed, total: records.length, approved: publication + delivered + closed };
-    for (const item of document.querySelectorAll("[data-metric]")) item.textContent = metrics[item.dataset.metric];
-
-    const summary = document.querySelector("#stage-summary");
-    summary.replaceChildren();
-    const max = Math.max(1, ...counts);
-    stages.forEach(({ label }, stage) => {
-      const row = document.createElement("div");
-      row.className = "bar-row";
-      const name = document.createElement("span");
-      name.textContent = label;
-      const progress = document.createElement("progress");
-      progress.max = max;
-      progress.value = counts[stage];
-      progress.setAttribute("aria-label", label);
-      const count = document.createElement("b");
-      count.textContent = counts[stage];
-      row.append(name, progress, count);
-      summary.append(row);
-    });
-
-    const review = document.querySelector("#review-summary");
-    review.replaceChildren();
-    const pending = records.filter(record => record.stage === 2);
-    for (const record of pending) {
-      const row = document.createElement("div");
-      row.className = "summary-row";
-      const title = document.createElement("strong");
-      title.textContent = record.title;
-      const team = document.createElement("small");
-      team.textContent = record.team;
-      row.append(title, team);
-      review.append(row);
+}
+function visibleDemand(s,actor,d) {
+  return enabledPerson(actor) && (admin(actor) || d.requester === actor.id ||
+    (actor.role === "equipe" && (d.assignee === actor.id || d.tasks.some(t => t.person === actor.id))));
+}
+function visibleTasks(actor,d) {
+  return d.tasks.filter(t => admin(actor) || (actor.role === "equipe" && t.person === actor.id));
+}
+function activeTeam(s,id) {
+  const person = match(s.people,id);
+  requireRule(enabledPerson(person) && person.role === "equipe","Selecione um integrante ativo da equipe.");
+  return person;
+}
+function createTasks(s,d) {
+  d.tasks = types[d.kind][1].map(([phase,title]) => ({id:++s.sequence,phase,title,person:d.assignee,done:false,note:"",url:""}));
+}
+function demandActions(actor,d) {
+  const owner = d.requester === actor.id;
+  const team = actor.role === "equipe" && d.assignee === actor.id;
+  const managerial = admin(actor);
+  const actions = ["comment"];
+  if (managerial && intake.includes(d.status)) actions.push("triage","complemento","recusada");
+  if (owner && d.status === "complemento") actions.push("respond");
+  if (team && d.status === "producao") actions.push("submit");
+  if (managerial && d.status === "aprovacao" && !owner && d.assignee !== actor.id) actions.push("approve","revision");
+  if (team && d.status === "publicacao") actions.push("deliver");
+  if (owner && d.status === "entregue") actions.push("complete");
+  if (managerial && execution.includes(d.status)) actions.push("reassign");
+  if (managerial && !terminal.includes(d.status)) actions.push("cancelDemand");
+  return actions;
+}
+const demandActionLabels = {
+  comment:"Comentar",triage:"Aprovar e distribuir",complemento:"Pedir complemento",recusada:"Recusar solicitação",
+  respond:"Enviar complemento",submit:"Enviar material para aprovação",approve:"Aprovar material",
+  revision:"Solicitar ajustes",deliver:"Marcar como entregue",complete:"Confirmar recebimento",
+  reassign:"Reatribuir responsável",cancelDemand:"Cancelar demanda",
+};
+function demandOperation(s,actor,p) {
+  const action = p.action;
+  if (action === "createDemand") {
+    requireRule(!admin(actor) && match(s.units,actor.unit)?.active,"Use um perfil operacional com lotação autorizada.");
+    const kind = choice(p.kind,Object.keys(types));
+    const brief = {};
+    for (const [key,title,input="text",required=true] of briefFields[kind]) {
+      const value = val(p["brief_"+key],input === "area" ? 2000 : 500,required);
+      if (!value) continue;
+      if (Array.isArray(input)) choice(value,input);
+      if (input === "date") date(value);
+      if (input === "count") integer(value,1,100000);
+      brief[key] = [title,value];
     }
-    if (!pending.length) {
-      const empty = document.createElement("p");
-      empty.className = "summary-row muted";
-      empty.textContent = "Nenhuma demanda aguarda aprovação.";
-      review.append(empty);
-    }
+    const d = {id:++s.sequence,code:"FA-"+String(++s.protocol).padStart(3,"0"),version:1,kind,brief,
+      title:val(p.title,180,true),description:val(p.description,8000,true),desired:p.desired ? date(p.desired) : "",
+      reference:https(p.reference),requester:actor.id,unit:actor.unit,assignee:"",priority:"normal",status:"recebida",
+      created:today(),due:"",material:null,tasks:[],events:[]};
+    s.demands.unshift(d);
+    track(s,actor,d,"Solicitação criada");
+    return d.id;
   }
+  const d = match(s.demands,Number(p.id));
+  requireRule(d && visibleDemand(s,actor,d),"Demanda indisponível para este perfil.");
+  if (action === "taskAssign" || action === "taskFinish") {
+    const task = match(d.tasks,Number(p.task));
+    requireRule(task && !task.done && d.status === "producao","Etapa indisponível ou concluída.");
+    if (action === "taskAssign") {
+      requireRule(admin(actor),"A distribuição da etapa é gerencial.");
+      task.person = activeTeam(s,p.person).id;
+      notice(s,task.person,"Nova tarefa · "+d.code,d.id);
+    } else {
+      requireRule(actor.role === "equipe" && task.person === actor.id,"Somente o responsável pode concluir a etapa.");
+      requireRule(!d.tasks.some(t => t.phase < task.phase && !t.done),"Conclua as fases anteriores.");
+      task.note = val(p.note,8000,true);
+      task.url = https(p.url);
+      task.done = true;
+      task.finished = new Date().toISOString();
+    }
+    track(s,actor,d,(action === "taskAssign" ? "Etapa distribuída · " : "Etapa concluída · ")+task.title,task.note);
+    return d.id;
+  }
+  requireRule(demandActions(actor,d).includes(action),"Transição não autorizada para este perfil ou situação.");
+  if (action !== "comment") requireRule(Number(p.version) === d.version,"A demanda mudou. Atualize e tente novamente.");
+  const note = val(p.note,8000,["comment","complemento","recusada","respond","revision","reassign","cancelDemand"].includes(action));
+  if (action === "triage") {
+    d.assignee = activeTeam(s,p.person).id;
+    d.priority = choice(p.priority,priorities);
+    d.due = date(p.due);
+    d.status = "producao";
+    createTasks(s,d);
+  } else if (["complemento","recusada"].includes(action)) d.status = action;
+  else if (action === "respond") d.status = "recebida";
+  else if (action === "submit") {
+    requireRule(d.tasks.every(t => t.done),"Conclua todas as etapas antes de enviar o material.");
+    d.material = {url:https(p.url,true),version:d.version+1,author:actor.id};
+    d.status = "aprovacao";
+  } else if (action === "approve") d.status = "publicacao";
+  else if (action === "revision") {
+    d.status = "producao";
+    for (const t of d.tasks) { t.done = false; t.finished = ""; }
+  } else if (action === "deliver") d.status = "entregue";
+  else if (action === "complete") {
+    requireRule(!s.campaigns.some(c => c.demand === d.id && !closed(c)),"Aguarde a conferência das campanhas vinculadas.");
+    d.status = "concluida";
+  } else if (action === "reassign") d.assignee = activeTeam(s,p.person).id;
+  else if (action === "cancelDemand") d.status = "cancelada";
+  if (action !== "comment") d.version++;
+  track(s,actor,d,demandActionLabels[action],note);
+  return d.id;
+}
 
-  function render() {
-    fillDashboard();
-    const query = search.value.trim().toLocaleLowerCase("pt-BR");
-    const recordSet = records.map((record, index) => ({ record, code: protocol(index) })).filter(({ record, code }) =>
-      (!filter.value || record.team === filter.value) &&
-      (record.title.toLocaleLowerCase("pt-BR").includes(query) || code.toLowerCase().includes(query))
-    );
-    board.classList.toggle("list-view", view === "list" || page === "requests");
-    document.querySelector(".view-toggle").hidden = page === "requests";
-    board.replaceChildren();
-
-    stages.forEach(({ label, action }, stage) => {
-      if (page === "requests" && stage !== 0) return;
-      const column = document.createElement("section");
-      column.className = "column";
-      const heading = document.createElement("div");
-      heading.className = "heading";
-      const title = document.createElement("h3");
-      title.textContent = label;
-      const tickets = recordSet.filter(({ record }) => record.stage === stage);
-      const count = document.createElement("small");
-      count.textContent = tickets.length;
-      heading.append(title, count);
-      column.append(heading);
-      if (!tickets.length) {
-        const empty = document.createElement("p");
-        empty.className = "muted";
-        empty.textContent = "Sem solicitações";
-        column.append(empty);
-      }
-      tickets.forEach(({ record, code }) => {
-        const ticket = document.createElement("article");
-        ticket.className = "ticket";
-        const reference = document.createElement("small");
-        reference.textContent = code + " · " + record.team;
-        const name = document.createElement("strong");
-        name.textContent = record.title;
-        const description = document.createElement("p");
-        description.textContent = record.description;
-        ticket.append(reference, name, description);
-        if (action) {
-          const button = document.createElement("button");
-          button.type = "button";
-          button.textContent = action;
-          button.setAttribute("aria-label", action + " · " + record.title);
-          button.dataset.request = record.id;
-          button.addEventListener("click", () => {
-            record.stage++;
-            if (page === "requests") showPage("demands");
-            save(record.title + " · " + stages[record.stage].label);
-            const nextAction = Array.from(board.querySelectorAll("button")).find(item => item.dataset.request === record.id);
-            (nextAction || boardTitle).focus();
-          });
-          ticket.append(button);
+function accountOperation(s,actor,p) {
+  requireRule(admin(actor),"Use um perfil de gestão com verificação simulada.");
+  const action = p.action;
+  if (action === "unit") {
+    const kind = choice(p.kind,["unidade","sede","filial","setor"]);
+    const parent = match(s.units,p.parent);
+    const valid = kind === "unidade" ? !p.parent : parent?.active &&
+      (kind === "setor" ? ["unidade","sede","filial"].includes(parent.kind) : parent.kind === "unidade");
+    requireRule(valid,"Hierarquia inválida. Unidade é raiz; sede e filial dependem de unidade; setor depende de unidade, sede ou filial.");
+    const unitName = val(p.name,150,true);
+    requireRule(!s.units.some(u => u.parent === (p.parent || "") && u.name.toLowerCase() === unitName.toLowerCase()),"Já existe uma lotação com este nome no mesmo nível.");
+    const id = "unit-"+(++s.sequence);
+    s.units.push({id,name:unitName,kind,parent:p.parent || "",active:true});
+    audit(s,actor,"Lotação cadastrada",id,unitName);
+    return;
+  }
+  if (["allow","revoke","archive"].includes(action)) {
+    requireRule(actor.role === "admin","A lista de convites é exclusiva do administrador.");
+    const address = email(p.email);
+    const person = s.people.find(item => item.email === address);
+    requireRule(person?.role !== "admin","Conta administrativa protegida.");
+    let invite = s.invites.find(item => item.email === address);
+    if (action === "allow") {
+      if (!invite) { invite = {email:address}; s.invites.push(invite); }
+      Object.assign(invite,{enabled:true,archived:false});
+      if (person?.archived) { person.archived = false; person.status = "inativo"; }
+    } else {
+      requireRule(invite && !invite.archived,"Convite indisponível.");
+      if (action === "archive") requireRule(!invite.enabled,"Revogue o acesso antes de remover da lista.");
+      invite.enabled = false;
+      invite.archived = action === "archive";
+      if (person) Object.assign(person,{status:"inativo",traffic:false,subscriptions:false,archived:invite.archived});
+    }
+    audit(s,actor,{allow:"Convite autorizado",revoke:"Convite revogado",archive:"Convite arquivado"}[action],address);
+    return;
+  }
+  const person = match(s.people,p.id);
+  requireRule(person && !person.archived && person.role !== "admin" && (actor.role === "admin" || person.role !== "gerente"),"Conta protegida ou indisponível.");
+  if (action === "capability") {
+    requireRule(enabledPerson(person) && person.role === "equipe","Somente integrantes ativos podem receber esta capacidade.");
+    person.subscriptions = p.enabled === "on";
+    audit(s,actor,"Capacidade de assinaturas",person.id,person.subscriptions ? "Ativada" : "Desativada");
+    return;
+  }
+  const role = choice(p.role,actor.role === "admin" ? ["solicitante","equipe","gerente"] : ["solicitante","equipe"]);
+  const status = choice(p.status,["ativo","inativo","recusado"]);
+  const unit = match(s.units,p.unit);
+  const wantsTraffic = p.traffic === "on";
+  if (status === "ativo") {
+    requireRule(person.confirmed,"Confirme o e-mail antes de ativar.");
+    requireRule(unit?.active && (!person.requested || unit.kind === "setor"),"Selecione uma lotação ativa e um setor para cadastros com setor solicitado.");
+    requireRule(s.invites.some(i => i.email === person.email && i.enabled && !i.archived),"Autorize o e-mail antes de ativar.");
+  }
+  if (wantsTraffic) {
+    requireRule(role === "equipe" && status === "ativo","Gestão de tráfego exige perfil de equipe ativo.");
+    requireRule(!s.people.some(x => x.id !== person.id && traffic(x)),"Já existe um gestor de tráfego ativo.");
+  }
+  Object.assign(person,{role,status,unit:unit?.id || "",traffic:wantsTraffic,
+    subscriptions:role === "equipe" && status === "ativo" && person.subscriptions});
+  audit(s,actor,"Perfil revisado",person.id,label(role)+" · "+label(status));
+}
+function register(s,p) {
+  const address = email(p.email);
+  requireRule(s.invites.some(i => i.email === address && i.enabled && !i.archived),"Peça a autorização do endereço fictício antes de cadastrar.");
+  requireRule(!s.people.some(person => person.email === address),"Já existe um cadastro para este e-mail.");
+  const unit = match(s.units,p.unit);
+  requireRule(unit?.active && unit.kind === "setor","Escolha um setor ativo.");
+  const id = "profile-"+(++s.sequence);
+  s.people.push({id,email:address,name:val(p.name,150,true),job:val(p.job,150,true),requested:unit.id,unit:"",
+    role:"solicitante",status:"pendente",confirmed:false,traffic:false,subscriptions:false,archived:false});
+  audit(s,{id},"Cadastro solicitado",id);
+  return id;
+}
+function committed(s,when) {
+  return s.campaigns.filter(c => c.month === when).reduce((total,c) => total + (closed(c) ? sum(c.spends,"amount") : c.authorized),0);
+}
+function monthlySpend(s,when) {
+  return s.campaigns.filter(c => c.month === when).reduce((total,c) => total + sum(c.spends,"amount"),0);
+}
+function paid(s,when) { return sum(s.payments.filter(p => period(p.date) === when),"amount"); }
+function manager(s,id) {
+  const actor = activeTeam(s,id);
+  requireRule(traffic(actor),"Selecione o gestor de tráfego ativo.");
+  return actor.id;
+}
+function financeOperation(s,actor,p) {
+  const action = p.action;
+  requireRule(["campaignBudget","campaignNew",...Object.keys(financeLabels)].includes(action),"Operação financeira inválida.");
+  requireRule(admin(actor) || traffic(actor),"Este perfil não tem acesso ao financeiro.");
+  if (["campaignBudget","campaignNew"].includes(action)) {
+    requireRule(admin(actor),"A reserva de orçamento é gerencial.");
+    const when = month(p.month);
+    const amount = cents(p.amount,action === "campaignBudget");
+    if (action === "campaignBudget") {
+      requireRule(amount >= committed(s,when),"Orçamento abaixo do valor já comprometido.");
+      s.budgets[when] = amount;
+      audit(s,actor,"Orçamento de tráfego",when,money(amount));
+    } else {
+      const demand = match(s.demands,Number(p.demand));
+      requireRule(demand && [...execution,"concluida"].includes(demand.status),"Vincule uma demanda já aprovada na triagem.");
+      requireRule(amount <= (s.budgets[when] ?? 0)-committed(s,when),"Saldo mensal insuficiente para a reserva.");
+      const c = {id:++s.sequence,demand:demand.id,manager:manager(s,p.person),month:when,name:val(p.name,180,true),
+        authorized:amount,status:"aprovada",spends:[],metrics:[],increases:[],results:""};
+      s.campaigns.unshift(c);
+      audit(s,actor,"Campanha aprovada",c.id,money(amount));
+    }
+    return;
+  }
+  const c = match(s.campaigns,Number(p.id));
+  requireRule(c && (admin(actor) || c.manager === actor.id),"Campanha indisponível.");
+  const note = val(p.note,8000,["campaignTransfer","campaignCancel","campaignFinish","increase"].includes(action));
+  if (action === "campaignTransfer" || action === "campaignCancel") {
+    requireRule(admin(actor) && !closed(c),"Alteração gerencial indisponível.");
+    if (action === "campaignTransfer") c.manager = manager(s,p.person);
+    else c.status = "cancelada";
+  } else if (action === "campaignConfirm") {
+    requireRule(admin(actor) && c.status === "conferencia","A campanha precisa estar em conferência.");
+    c.status = "encerrada";
+  } else if (action === "increaseDecision") {
+    const request = match(c.increases,Number(p.request));
+    requireRule(admin(actor) && ["aprovada","no_ar"].includes(c.status) && request?.status === "pendente","Pedido indisponível.");
+    request.status = choice(p.decision,["aprovada","recusada"]);
+    if (request.status === "aprovada") {
+      requireRule(request.amount <= (s.budgets[c.month] ?? 0)-committed(s,c.month),"Saldo insuficiente para aprovar o aumento.");
+      c.authorized += request.amount;
+    }
+    notice(s,request.actor,"Pedido de aumento · "+label(request.status),c.demand);
+  } else {
+    requireRule(traffic(actor) && c.manager === actor.id,"A operação pertence ao gestor de tráfego da campanha.");
+    if (action === "campaignStart") {
+      requireRule(c.status === "aprovada" && ["entregue","concluida"].includes(match(s.demands,c.demand)?.status),"Entregue o material da demanda antes de colocar a campanha no ar.");
+      c.status = "no_ar";
+    } else if (action === "increase") {
+      requireRule(["aprovada","no_ar"].includes(c.status),"Pedido de aumento indisponível.");
+      c.increases.push({id:++s.sequence,amount:cents(p.amount),note:val(note,2000,true),actor:actor.id,status:"pendente"});
+    } else {
+      requireRule(c.status === "no_ar","A campanha precisa estar no ar.");
+      if (action === "campaignFinish") { c.results = note; c.status = "conferencia"; }
+      else {
+        const when = date(p.date,today());
+        requireRule(period(when) === c.month,"A data deve pertencer ao mês da campanha.");
+        if (action === "campaignSpend") {
+          const amount = cents(p.amount);
+          requireRule(amount <= c.authorized-sum(c.spends,"amount"),"O gasto excede o valor autorizado.");
+          c.spends.push({date:when,amount,note});
+        } else {
+          const platform = val(p.platform,80,true);
+          requireRule(!c.metrics.some(m => m.date === when && m.platform === platform),"Já há indicadores para esta data e plataforma.");
+          c.metrics.push({date:when,platform,...Object.fromEntries(Object.keys(metricKeys).map(key => [key,integer(p[key])]))});
         }
-        column.append(ticket);
-      });
-      board.append(column);
-    });
-  }
-
-  function save(message) {
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(records));
-    } catch {
-      message += " · Alterações disponíveis até fechar ou recarregar a página.";
-    }
-    render();
-    notice.textContent = message;
-  }
-
-  filter.addEventListener("change", () => {
-    render();
-    notice.textContent = filter.value ? "Mostrando solicitações de " + filter.value + "." : "Mostrando todas as equipes.";
-  });
-
-  for (const item of document.querySelectorAll("[data-page]")) {
-    item.addEventListener("click", () => {
-      search.value = "";
-      filter.value = "";
-      showPage(item.dataset.page);
-    });
-  }
-  search.addEventListener("input", () => {
-    if (page !== "demands" && page !== "requests") showPage("demands");
-    else render();
-  });
-  for (const item of document.querySelectorAll(".view-toggle button")) {
-    item.addEventListener("click", () => {
-      view = item.id === "view-list" ? "list" : "kanban";
-      for (const choice of document.querySelectorAll(".view-toggle button")) {
-        choice.setAttribute("aria-pressed", String(choice === item));
       }
-      render();
-    });
-  }
-  for (const item of document.querySelectorAll("#new-request, #new-from-board")) {
-    item.addEventListener("click", () => {
-      form.reset();
-      form.elements.title.setCustomValidity("");
-      form.elements.description.setCustomValidity("");
-      requestDialog.showModal();
-    });
-  }
-  document.querySelector("#cancel-request").addEventListener("click", () => requestDialog.close());
-  form.addEventListener("input", event => event.target.setCustomValidity(""));
-  form.addEventListener("submit", event => {
-    event.preventDefault();
-    const title = form.elements.title.value.trim();
-    const description = form.elements.description.value.trim();
-    const emptyField = !title ? form.elements.title : !description ? form.elements.description : null;
-    if (emptyField) {
-      emptyField.setCustomValidity("Preencha o campo com um texto.");
-      emptyField.reportValidity();
-      return;
     }
-    records.push({ id: "request-" + Date.now() + "-" + records.length, title, description, team: form.elements.team.value, stage: 0 });
-    filter.value = "";
-    search.value = "";
-    requestDialog.close();
-    if (page !== "requests" && page !== "demands") showPage("demands");
-    save("Solicitação criada · " + title);
-    boardTitle.focus();
-  });
-
-  for (const item of document.querySelectorAll("#restore, [data-restore]")) {
-    item.addEventListener("click", () => {
-      restoreDialog.returnValue = "";
-      restoreDialog.showModal();
-    });
   }
-  restoreDialog.addEventListener("close", () => {
-    if (restoreDialog.returnValue !== "restore") return;
-    records = initialRecords();
-    filter.value = "";
-    search.value = "";
-    save("Exemplos restaurados.");
+  audit(s,actor,financeLabels[action],c.id,note);
+}
+const financeLabels = {
+  campaignStart:"Campanha colocada no ar",campaignSpend:"Gasto registrado",campaignMetrics:"Indicadores de campanha registrados",
+  campaignFinish:"Campanha enviada à conferência",campaignConfirm:"Campanha encerrada e reserva liberada",
+  campaignTransfer:"Gestor da campanha atualizado",campaignCancel:"Campanha cancelada e reserva liberada",
+  increase:"Aumento solicitado",increaseDecision:"Pedido de aumento decidido",
+};
+function subscriptionOperation(s,actor,p) {
+  requireRule(["subBudget","subDecision","subNew","subPay","subChange","subCancel"].includes(p.action),"Operação de assinatura inválida.");
+  requireRule(subAccess(actor),"O perfil precisa da capacidade de assinaturas.");
+  const action = p.action;
+  if (action === "subBudget") {
+    requireRule(admin(actor),"A definição de orçamento é gerencial.");
+    const when = month(p.month);
+    const amount = cents(p.amount,true);
+    requireRule(amount >= paid(s,when),"Orçamento menor que os pagamentos do mês.");
+    s.expense[when] = amount;
+    audit(s,actor,"Orçamento de assinaturas",when,money(amount));
+    return;
+  }
+  if (action === "subDecision") {
+    const request = match(s.subRequests,Number(p.id));
+    requireRule(admin(actor) && request?.status === "pendente" && request.actor !== actor.id,"Decisão indisponível ou autoaprovação.");
+    request.status = choice(p.decision,["aprovada","recusada"]);
+    request.note = val(p.note,2000);
+    if (request.status === "aprovada") {
+      if (request.kind === "new") {
+        request.target = ++s.sequence;
+        s.subscriptions.unshift({...request.details,id:request.target,owner:request.actor,active:true});
+      } else {
+        const subscription = match(s.subscriptions,request.target);
+        requireRule(subscription?.active,"Assinatura indisponível.");
+        if (request.kind === "cancel") subscription.active = false;
+        else Object.assign(subscription,request.details);
+      }
+    }
+    notice(s,request.actor,"Solicitação de assinatura · "+label(request.status));
+    audit(s,actor,"Decisão de assinatura",request.id,label(request.status));
+    return;
+  }
+  if (action === "subNew") {
+    requireRule(!admin(actor),"A contratação deve ser solicitada pelo responsável operacional.");
+    const details = {
+      name:val(p.name,150,true),category:val(p.category,150,true),purpose:val(p.purpose,2000,true),
+      amount:cents(p.amount),currency:choice(p.currency,["BRL","USD"]),frequency:choice(p.frequency,["mensal","anual"]),
+      renewal:date(p.renewal),automatic:p.automatic === "on",licenses:integer(p.licenses,1,100000),
+      alert:integer(p.alert,0,90),receipt:https(p.receipt),
+    };
+    s.subRequests.unshift({id:++s.sequence,kind:"new",name:details.name,actor:actor.id,status:"pendente",details});
+    audit(s,actor,"Contratação solicitada",details.name);
+    return;
+  }
+  const sub = match(s.subscriptions,Number(p.id));
+  requireRule(sub?.active,"Assinatura indisponível.");
+  if (action === "subPay") {
+    const when = date(p.date,today());
+    const amount = cents(p.amount);
+    requireRule(!s.payments.some(x => x.target === sub.id && x.date === when),"Já existe pagamento desta assinatura nesta data.");
+    requireRule(amount <= (s.expense[period(when)] ?? 0)-paid(s,period(when)),"Orçamento de assinaturas insuficiente.");
+    s.payments.unshift({target:sub.id,date:when,amount,receipt:https(p.receipt,true),actor:actor.id});
+    audit(s,actor,"Pagamento de assinatura",sub.id,money(amount));
+  } else {
+    requireRule(!admin(actor),"A alteração deve ser solicitada pelo responsável operacional.");
+    const kind = action === "subChange" ? "change" : "cancel";
+    const details = kind === "change" ? {amount:cents(p.amount),renewal:date(p.renewal)} : {};
+    s.subRequests.unshift({id:++s.sequence,kind,name:sub.name,actor:actor.id,target:sub.id,status:"pendente",details});
+    audit(s,actor,label(kind)+" solicitado",sub.id);
+  }
+}
+function seed() {
+  const units = [
+    {id:"root",name:"Instituto Horizonte",kind:"unidade",parent:"",active:true},
+    {id:"hq",name:"Sede Aurora",kind:"sede",parent:"root",active:true},
+    {id:"branch",name:"Filial Estação",kind:"filial",parent:"root",active:true},
+    {id:"marketing",name:"Marketing",kind:"setor",parent:"hq",active:true},
+    {id:"education",name:"Programas educacionais",kind:"setor",parent:"branch",active:true},
+    {id:"community",name:"Relacionamento",kind:"setor",parent:"hq",active:true},
+  ];
+  const people = [
+    ["admin","Ada Demo","admin","marketing","Coordenação de operações"],
+    ["manager","Lia Demo","gerente","marketing","Gerência de marketing"],
+    ["producer","Noah Demo","equipe","marketing","Produção criativa"],
+    ["media","Íris Demo","equipe","marketing","Mídia e ferramentas"],
+    ["requester","Ravi Demo","solicitante","education","Programas educacionais"],
+    ["other","Dora Demo","solicitante","community","Relacionamento"],
+    ["pending","Olívia Demo","solicitante","","Apoio de eventos"],
+    ["unconfirmed","Caio Demo","solicitante","","Assistência de produção"],
+  ].map(([id,name,role,unit,job]) => ({id,name,role,unit,job,email:id+"@flowact.test",
+    status:unit?"ativo":"pendente",confirmed:id!=="unconfirmed",requested:unit?"":"community",
+    traffic:id==="media",subscriptions:id==="media",archived:false}));
+  const s = {sequence:100,protocol:6,units,people,demands:[],campaigns:[],subscriptions:[],subRequests:[],payments:[],notices:[],audit:[],
+    invites:people.filter(p => p.role !== "admin").map(p => ({email:p.email,enabled:true,archived:false})),
+    budgets:{[period(today())]:250000},expense:{[period(today())]:60000}};
+  const examples = [
+    ["Cartaz da feira de leitura","arte","recebida","requester","Peça para divulgação da feira no mural digital."],
+    ["Vídeo da oficina criativa","video","producao","requester","Vídeo curto para apresentar a oficina."],
+    ["Convite do circuito cultural","evento","aprovacao","other","Material para convidar a comunidade."],
+    ["Boletim de programação","outros","publicacao","other","Publicação da programação semanal."],
+    ["Campanha de inscrições","campanha","entregue","requester","Divulgação das inscrições em canais digitais."],
+    ["Divulgação de estágio","vaga","concluida","other","Card para a vaga fictícia de apoio cultural."],
+  ];
+  examples.forEach(([title,kind,status,requester,description],i) => {
+    const person = match(people,requester);
+    const demand = {id:++s.sequence,code:"FA-"+String(i+1).padStart(3,"0"),version:1,title,kind,status,requester,description,
+      unit:person.unit,assignee:i ? "producer" : "",created:offset(-i),priority:i===1?"alta":"normal",due:i ? offset(5-i) : "",
+      desired:offset(5),reference:"",brief:{},material:i>1 ? {url:"https://materiais.flowact.test/"+(i+1),version:1,author:"producer"} : null,tasks:[],events:[]};
+    if (i) {
+      createTasks(s,demand);
+      if (i>1) for (const task of demand.tasks) { task.done = true; task.note = "Etapa concluída no cenário fictício."; }
+    }
+    demand.events.push({actor:requester,action:"Solicitação de exemplo",note:"Cenário fictício do portfólio.",at:new Date().toISOString()});
+    s.demands.push(demand);
   });
+  s.campaigns.push({id:++s.sequence,demand:s.demands[4].id,manager:"media",month:period(today()),name:"Inscrições abertas",
+    authorized:50000,status:"aprovada",spends:[],metrics:[],increases:[],results:""});
+  s.subscriptions.push({id:++s.sequence,owner:"media",name:"Estúdio Aurora",category:"Design",purpose:"Edição de peças fictícias",
+    amount:7900,currency:"BRL",frequency:"mensal",renewal:offset(5),automatic:true,licenses:2,alert:7,receipt:"",active:true});
+  notice(s,"requester","Material de Campanha de inscrições entregue",s.demands[4].id);
+  notice(s,"producer","Você recebeu a demanda de vídeo",s.demands[1].id);
+  notice(s,"admin","Há um material aguardando aprovação",s.demands[2].id);
+  audit(s,{id:"admin"},"Cenário fictício iniciado","Portfólio");
+  return s;
+}
+function read() {
+  try {
+    const raw = localStorage.getItem(versionKey);
+    const data = raw ? JSON.parse(raw) : null;
+    if (data && Array.isArray(data.people) && Array.isArray(data.demands)) return data;
+  } catch { /* Storage is optional. */ }
+  return null;
+}
+let state = read() || seed();
+let user = "admin";
+let twoFactor = true;
+try {
+  const stored = JSON.parse(sessionStorage.getItem(versionKey));
+  if (stored) { user = stored.user; twoFactor = stored.twoFactor; }
+} catch { /* Use the initial demonstration session. */ }
+function persist() {
+  try { localStorage.setItem(versionKey,JSON.stringify(state)); return ""; }
+  catch { return " Alterações disponíveis nesta aba até recarregar."; }
+}
+function session(id,mfa) {
+  user = id;
+  twoFactor = mfa;
+  try { sessionStorage.setItem(versionKey,JSON.stringify({user,twoFactor})); } catch { /* In-memory session. */ }
+}
+let current = "dashboard";
+let selected = null;
+let view = "kanban";
+let query = {};
+let message = "";
+let problem = false;
+function currentActor(s=state) {
+  const person = match(s.people,user);
+  return enabledPerson(person) && (!isAdminRole(person.role) || twoFactor) ? person : null;
+}
+function syncAndRun(action,p) {
+  const working = structuredClone(read() || state);
+  const actor = currentActor(working);
+  let id;
+  if (action === "login" || action === "loginEmail") {
+    const person = action === "login" ? match(working.people,p.id) : working.people.find(item => item.email === email(p.email));
+    requireRule(person && !person.archived,"Perfil indisponível.");
+    if (action === "loginEmail") requireRule(p.password === (person.demoPassword || demoPassword),"Credencial fictícia incorreta.");
+    if (enabledPerson(person) && isAdminRole(person.role)) requireRule(p.code === "123456","Use o código fictício exibido para este perfil.");
+    session(person.id,isAdminRole(person.role) && p.code === "123456");
+    state = working;
+    current = "dashboard"; selected = null; query = {};
+    return "Perfil de demonstração selecionado.";
+  }
+  if (action === "recover") {
+    const address = email(p.email);
+    const person = working.people.find(item => item.email === address);
+    requireRule(person?.confirmed && !person.archived,"Selecione um cadastro fictício já confirmado.");
+    person.demoPassword = "FlowAct-Recuperada!" + (++working.sequence);
+    audit(working,person,"Recuperação simulada solicitada",person.id);
+    state = working;
+    return "Nova credencial fictícia para "+address+": "+person.demoPassword+"."+persist();
+  }
+  if (action === "signup") {
+    id = register(working,p);
+    session(id,false);
+  } else if (action === "confirmEmail") {
+    const person = match(working.people,user);
+    requireRule(person && !person.archived && !person.confirmed,"Confirmação indisponível.");
+    requireRule(working.invites.some(i => i.email === person.email && i.enabled && !i.archived),"Endereço sem convite ativo.");
+    person.confirmed = true;
+    audit(working,person,"E-mail fictício confirmado",person.id);
+  } else {
+    requireRule(actor,"Selecione um perfil ativo da demonstração.");
+    if (action === "readNotice") {
+      const item = match(working.notices,Number(p.id));
+      requireRule(item?.recipient === actor.id,"Notificação indisponível.");
+      item.read = true;
+    } else if (["allow","revoke","archive","unit","capability","reviewPerson"].includes(action)) accountOperation(working,actor,p);
+    else if (/^(campaign|increase)/.test(action)) financeOperation(working,actor,p);
+    else if (/^sub[A-Z]/.test(action)) subscriptionOperation(working,actor,p);
+    else {
+      id = demandOperation(working,actor,{...p,action});
+      if (action !== "taskAssign" && action !== "taskFinish" && current !== "tasks") { current = "detail"; selected = id; }
+    }
+  }
+  state = working;
+  return ({
+    signup:"Cadastro fictício criado. Confirme o e-mail simulado.",confirmEmail:"E-mail confirmado. A gestão precisa revisar o perfil.",
+    readNotice:"Notificação marcada como lida.",createDemand:"Solicitação registrada.",login:"Perfil selecionado.",
+  }[action] || "Operação registrada.") + persist();
+}
 
+const $ = selector => document.querySelector(selector);
+const esc = value => String(value ?? "").replace(/[&<>"']/g,character => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[character]));
+const personName = id => match(state.people,id)?.name || "—";
+function unitName(id) {
+  const unit = match(state.units,id);
+  return unit ? [unit.parent ? unitName(unit.parent) : "",unit.name].filter(Boolean).join(" / ") : "—";
+}
+const dateLabel = value => value ? value.slice(0,10).split("-").reverse().join("/") : "—";
+const entries = obj => Object.entries(obj);
+const listOf = array => array.map(x => [x,label(x)]);
+const button = (text,command,value="",primary=false) => '<button type="button"'+(primary?' class="primary"':'')+' data-command="'+esc(command)+'" data-value="'+esc(value)+'">'+esc(text)+'</button>';
+const hidden = (name,value) => '<input type="hidden" name="'+esc(name)+'" value="'+esc(value)+'">';
+const field = (name,title,type="text",attrs="") => '<label>'+esc(title)+'<input name="'+esc(name)+'" type="'+esc(type)+'" '+attrs+'></label>';
+const text = (name,title,required=false,max=8000) => '<label>'+esc(title)+'<textarea name="'+esc(name)+'" maxlength="'+max+'" rows="3" '+(required?"required":"")+'></textarea></label>';
+const check = (name,title,checked=false) => '<label class="checkbox"><input type="checkbox" name="'+esc(name)+'" '+(checked?"checked":"")+'> '+esc(title)+'</label>';
+function pick(name,title,items,value="",placeholder="Selecione",required=false) {
+  const empty = placeholder === null ? "" : '<option value="">'+esc(placeholder)+'</option>';
+  return '<label>'+esc(title)+'<select name="'+esc(name)+'" '+(required?"required":"")+'>'+empty+
+    items.map(([key,description]) => '<option value="'+esc(key)+'" '+(String(key)===String(value)?"selected":"")+'>'+esc(description)+'</option>').join("")+'</select></label>';
+}
+const form = (action,submit,body="",className="fields") => '<form class="'+className+'" data-action="'+esc(action)+'">'+body+
+  '<div class="form-end"><button type="submit" class="primary">'+esc(submit)+'</button></div></form>';
+const card = (title,content) => '<article class="panel"><h3>'+esc(title)+'</h3><div class="panel-body">'+content+'</div></article>';
+const disclosure = (title,content) => '<details class="disclosure"><summary>'+esc(title)+'</summary>'+content+'</details>';
+const dataLine = (text,css="") => '<p'+(css?' class="'+css+'"':'')+'>'+esc(text)+'</p>';
+const chip = status => '<span class="chip" data-status="'+esc(status)+'">'+esc(label(status))+'</span>';
+const empty = message => dataLine(message,"muted empty");
+const areaTitle = (title,description,actions="") => '<div class="page-heading"><div><h2>'+esc(title)+'</h2>'+dataLine(description,"intro")+'</div><div class="page-actions">'+actions+'</div></div>';
+const amountField = (title="Valor em R$",zero=false) => field("amount",title,"number",'required min="'+(zero?"0":"0.01")+'" max="1000000000" step="0.01"');
+const todayField = (title="Data") => field("date",title,"date",'required max="'+today()+'" value="'+today()+'"');
+const currentMonth = () => field("month","Mês","month",'required value="'+period(today())+'"');
+const optionsUnits = (onlySector=false) => state.units.filter(u => u.active && (!onlySector || u.kind==="setor")).map(u => [u.id,unitName(u.id)]);
+const optionsTeam = (onlyTraffic=false) => state.people.filter(p => enabledPerson(p) && p.role==="equipe" && (!onlyTraffic || traffic(p))).map(p => [p.id,p.name]);
+const demandList = actor => state.demands.filter(d => visibleDemand(state,actor,d));
+const pageDefs = {
+  dashboard:["Dashboard","▦"],requests:["Solicitações","▤"],demands:["Demandas","▥"],tasks:["Tarefas","✓"],
+  accounts:["Equipe e cadastros","♙"],finance:["Tráfego pago e financeiro","◈"],subscriptions:["Assinaturas","▧"],
+  reports:["Relatórios","▥"],audit:["Auditoria","⚑"],notices:["Notificações","◌"],about:["Roteiro da demo","ⓘ"],
+};
+function pagesFor(actor) {
+  if (!actor) return ["about"];
+  return ["dashboard","requests",
+    ...(actor.role !== "solicitante" ? ["demands","tasks"] : []),
+    ...(admin(actor) ? ["accounts"] : []),...(admin(actor)||traffic(actor) ? ["finance"] : []),
+    ...(subAccess(actor) ? ["subscriptions"] : []),"reports",...(admin(actor) ? ["audit"] : []),"notices","about"];
+}
+function navTo(page) {
+  current = page;
+  selected = null;
+  query = {};
+  message = "";
   render();
+  $("#page-content").focus({preventScroll:true});
+}
+function row(d) {
+  return '<div class="summary-row demand-row"><div><small>'+esc(d.code+" · "+types[d.kind][0])+'</small><strong>'+esc(d.title)+'</strong></div>'+
+    chip(d.status)+button("Abrir","open",d.id)+'</div>';
+}
+function dashboard(actor) {
+  const demands = demandList(actor);
+  const count = status => demands.filter(d => d.status === status).length;
+  const late = demands.filter(d => d.due && d.due < today() && !terminal.includes(d.status)).length;
+  const indicators = [
+    ["▤",count("recebida"),"Solicitações recebidas","recebida"],["▥",count("producao"),"Demandas em produção","producao"],
+    ["◷",late,"Demandas atrasadas","late"],["✓",count("aprovacao"),"Aguardando aprovação final","aprovacao"],
+    ["◈",count("publicacao"),"Publicação / entrega","publicacao"],["⚑",count("concluida"),"Demandas concluídas","concluida"],
+    ["✓",count("entregue"),"Entregues","entregue"],["▧",demands.filter(d => d.kind === "vaga" && !terminal.includes(d.status)).length,"Vagas em aberto","vacancy"],
+  ];
+  const max = Math.max(1,...columns.flatMap(([,states]) => states.map(count)));
+  const bars = ["recebida","complemento","producao","aprovacao","publicacao","entregue","concluida"].map(status =>
+    '<div class="bar-row"><span>'+esc(label(status))+'</span><progress max="'+max+'" value="'+count(status)+'" aria-label="'+esc(label(status))+'"></progress><b>'+count(status)+'</b></div>').join("");
+  const waiting = demands.filter(d => ["recebida","aprovacao"].includes(d.status)).slice(0,6);
+  const deadlines = demands.filter(d => d.due && !terminal.includes(d.status)).sort((a,b) => a.due.localeCompare(b.due)).slice(0,6);
+  const team = admin(actor) ? card("Equipe",optionsTeam().map(([id,name]) => {
+    const tasks = state.demands.flatMap(d => d.tasks).filter(t => t.person === id && !t.done).length;
+    return dataLine(name+" · "+tasks+" tarefa(s) pendente(s)");
+  }).join("") || empty("Sem integrantes ativos.")) : "";
+  const finance = admin(actor) ? card("Despesas do mês",dataLine("Tráfego pago: "+money(monthlySpend(state,period(today())))+" · Assinaturas: "+money(paid(state,period(today()))))) : "";
+  return areaTitle("Olá, "+actor.name.split(" ")[0]+"!","Veja o que está acontecendo na operação de marketing fictícia.",
+    (!admin(actor) ? button("+ Nova solicitação","new","",true) : "")+button("Roteiro da demo","page","about"))+
+    '<div class="metrics">'+indicators.map(([icon,value,title,key],index) =>
+      '<button type="button" class="metric '+(index===0?"emphasized":"")+'" data-command="indicator" data-value="'+key+'">'+
+      '<span class="nav-icon" aria-hidden="true">'+icon+'</span><strong>'+value+'</strong><span class="metric-label">'+title+'</span></button>').join("")+'</div>'+
+    (finance ? '<div class="section-gap">'+finance+'</div>' : "")+
+    '<div class="dashboard-grid"><div class="stack">'+card("Demandas por etapa",bars+button("Ver quadro","page",actor.role==="solicitante"?"requests":"demands"))+
+    card("Próximas entregas",deadlines.map(row).join("") || empty("Nenhuma entrega prevista."))+'</div><div class="stack">'+
+    card("Aguardando aprovação",waiting.map(row).join("") || empty("Nenhuma solicitação aguarda aprovação."))+team+'</div></div>';
+}
+function filtered(actor,filters,base=demandList(actor)) {
+  const fold = value => String(value ?? "").normalize("NFD").replace(/\p{Diacritic}/gu,"").toLocaleLowerCase("pt-BR");
+  const needle = fold(filters.search).trim();
+  return base.filter(d =>
+    (!needle || fold(d.title+" "+d.code).includes(needle)) &&
+    (!filters.status || d.status===filters.status) &&
+    (!filters.kind || d.kind===filters.kind) &&
+    (!filters.unit || d.unit===filters.unit) &&
+    (!filters.priority || d.priority===filters.priority) &&
+    (!filters.requester || d.requester===filters.requester) &&
+    (!filters.person || d.assignee===filters.person) &&
+    (!filters.from || d.created>=filters.from) && (!filters.to || d.created<=filters.to) &&
+    (!filters.late || (d.due && d.due<today() && !terminal.includes(d.status))) &&
+    (!filters.openOnly || !terminal.includes(d.status)));
+}
+function filterForm(actor,report=false) {
+  const admins = admin(actor) ? pick("person","Responsável",optionsTeam(),query.person,"Todos") +
+    (report ? pick("requester","Solicitante",state.people.map(p => [p.id,p.name]),query.requester,"Todos") : "") : "";
+  const dateFilters = report ? field("from","De","date",'value="'+esc(query.from)+'"')+field("to","Até","date",'value="'+esc(query.to)+'"') : "";
+  return form("filter","Aplicar filtros",pick("status","Situação",listOf(columns.flatMap(([,states])=>states)),query.status,"Todas")+
+    pick("kind","Tipo",entries(types).map(([id,item])=>[id,item[0]]),query.kind,"Todos")+
+    pick("unit","Lotação",optionsUnits(),query.unit,"Todas")+
+    (!report ? pick("priority","Prioridade",listOf(priorities),query.priority,"Todas")+check("late","Somente atrasadas",!!query.late) : "")+
+    admins+dateFilters+button("Limpar filtros","clear"),"fields filter-fields");
+}
+function workflow(actor) {
+  const board = current==="demands" && view==="kanban";
+  const base = current==="requests" && actor.role!=="admin" && actor.role!=="gerente" ?
+    demandList(actor).filter(d => d.requester===actor.id) : demandList(actor);
+  const items = filtered(actor,query,base);
+  const title = current === "demands" ? "Demandas" : admin(actor) ? "Solicitações" : "Minhas solicitações";
+  let toolbar = "";
+  if (current === "demands") {
+    toolbar = '<div class="view-toggle" role="group" aria-label="Visualização">'+
+      ["kanban","list"].map(key => '<button type="button" data-command="view" data-value="'+key+'" aria-pressed="'+String(view===key)+'">'+(key==="kanban"?"Kanban":"Lista")+'</button>').join("")+'</div>';
+  }
+  const result = board ? '<div class="board">'+columns.map(([heading,statuses]) => {
+    const selection = items.filter(d => statuses.includes(d.status));
+    return '<section class="column"><h3 class="heading">'+heading+'<small>'+selection.length+'</small></h3>'+
+      (selection.map(d => '<button type="button" class="ticket" data-command="open" data-value="'+d.id+'"><small>'+esc(d.code+" · "+types[d.kind][0])+'</small>'+
+        '<strong>'+esc(d.title)+'</strong>'+dataLine(unitName(d.unit),"muted")+chip(d.status)+'<span class="ticket-footer">'+esc(label(d.priority)+" · "+dateLabel(d.due||d.desired))+'</span></button>').join("")||empty("Sem demandas"))+'</section>';
+  }).join("")+'</div>' : card("Resultados ("+items.length+")",items.map(row).join("")||empty("Nenhuma solicitação corresponde aos filtros."));
+  return areaTitle(title,"Acompanhe a operação e abra um cartão para realizar as ações do seu perfil.",
+    (admin(actor)?"":button("+ Nova solicitação","new","",true))+button("Exportar CSV","csv"))+
+    toolbar+filterForm(actor)+result;
+}
+function detailsFields(kind) {
+  return briefFields[kind].map(([name,title,type="text",required=true]) => {
+    const key = "brief_"+name;
+    if (Array.isArray(type)) return pick(key,title,type.map(item => [item,item]),"","Selecione",required);
+    if (type==="area") return text(key,title,required,2000);
+    return field(key,title,type==="count"?"number":type,(required?"required ":"")+(type==="count"?'min="1" max="100000" step="1"':'maxlength="500"'));
+  }).join("");
+}
+function renderNew(actor) {
+  if (admin(actor)) return empty("Escolha um perfil operacional para criar solicitações.");
+  return areaTitle("Nova solicitação","O pedido segue para triagem gerencial e distribuição à equipe.")+
+    card("Dados da solicitação",dataLine(actor.name+" · "+unitName(actor.unit),"muted")+
+    form("createDemand","Enviar solicitação",pick("kind","Tipo de solicitação",entries(types).map(([id,item])=>[id,item[0]]),"","Selecione",true)+
+    field("title","Título","text",'required maxlength="180"')+text("description","Briefing / descrição",true)+
+    field("desired","Data desejada","date")+field("reference","Link HTTPS de referência (opcional)","url",'maxlength="2000"')+
+    '<fieldset id="brief-fields" hidden><legend>Informações específicas</legend><div class="fields" id="brief-inputs"></div></fieldset>'));
+}
+function taskCard(actor,d,t) {
+  const waiting = d.tasks.some(x => x.phase<t.phase && !x.done);
+  const open = d.status==="producao" && !t.done;
+  const fields = hidden("id",d.id)+hidden("task",t.id);
+  const assign = open && admin(actor) ? form("taskAssign","Distribuir etapa",fields+pick("person","Responsável",optionsTeam(),t.person,"Selecione",true)) : "";
+  const finish = open && actor.role==="equipe" && t.person===actor.id ?
+    (waiting ? dataLine("Aguardando conclusão das fases anteriores.","muted") :
+      form("taskFinish","Concluir etapa",fields+text("note","Registro da entrega",true)+field("url","Link HTTPS da etapa (opcional)","url"))) : "";
+  return '<div class="event"><strong>'+esc("Fase "+t.phase+" · "+t.title)+'</strong> '+chip(t.done?"concluida":"pendente")+
+    dataLine(personName(t.person),"muted")+(t.done ? dataLine(t.note)+ (t.url?dataLine(t.url,"muted url"): "") : "")+assign+finish+'</div>';
+}
+function demandDetail(actor,d) {
+  if (!d || !visibleDemand(state,actor,d)) return areaTitle("Demanda indisponível","Este perfil só visualiza as demandas autorizadas.");
+  const base = hidden("id",d.id)+hidden("version",d.version);
+  const actionFields = {
+    triage:pick("person","Responsável",optionsTeam(),"","Selecione",true)+pick("priority","Prioridade",listOf(priorities),"normal",null,true)+
+      field("due","Prazo","date",'required value="'+esc(d.desired||today())+'"'),
+    submit:field("url","Link HTTPS do material","url",'required maxlength="2000"'),
+    reassign:pick("person","Novo responsável",optionsTeam(),d.assignee,"Selecione",true),
+  };
+  const actions = demandActions(actor,d).map(action => {
+    if (action==="submit" && d.tasks.some(task => !task.done)) return dataLine("Conclua todas as etapas antes de enviar material para aprovação.","muted");
+    const required = ["comment","complemento","recusada","respond","revision","reassign","cancelDemand"].includes(action);
+    return disclosure(demandActionLabels[action],form(action,demandActionLabels[action],base+(actionFields[action]||"")+
+      text("note",required?"Registro obrigatório":"Observações",required)));
+  }).join("");
+  const tasks = visibleTasks(actor,d);
+  const material = d.material && (admin(actor) || d.assignee===actor.id || ["entregue","concluida"].includes(d.status)) ?
+    card("Material · versão "+d.material.version,dataLine(d.material.url,"url")+dataLine("Endereço registrado na simulação.","muted")) : "";
+  const details = chip(d.status)+dataLine("Solicitante: "+personName(d.requester)+" · "+unitName(d.unit))+
+    dataLine("Responsável: "+personName(d.assignee)+" · Prioridade: "+label(d.priority)+" · Prazo: "+dateLabel(d.due))+
+    dataLine(d.description,"pre-wrap")+(d.reference?dataLine(d.reference,"muted url"):"")+
+    Object.values(d.brief).map(([title,value]) => dataLine(title+": "+value)).join("");
+  return areaTitle(d.code+" · "+d.title,types[d.kind][0],button("Voltar às demandas","page",actor.role==="solicitante"?"requests":"demands"))+
+    '<div class="dashboard-grid"><div class="stack">'+card("Dados da demanda",details)+material+
+    (tasks.length?card("Caminho da demanda",tasks.map(t=>taskCard(actor,d,t)).join("")):"")+
+    '</div><div class="stack">'+card("Ações do perfil",actions)+card("Linha do tempo",d.events.slice().reverse().map(e=>
+      '<div class="event"><strong>'+esc(e.action)+'</strong>'+dataLine(personName(e.actor)+" · "+dateLabel(e.at),"muted")+
+      (e.note?dataLine(e.note,"pre-wrap"):"")+'</div>').join("")||empty("Sem eventos."))+'</div></div>';
+}
+function taskList(actor) {
+  const rows = demandList(actor).flatMap(d => visibleTasks(actor,d).filter(t=>!t.done && d.status==="producao").map(t => row(d)+taskCard(actor,d,t)));
+  return areaTitle(admin(actor)?"Etapas da equipe":"Minhas tarefas","A conclusão de uma fase libera as fases seguintes.")+
+    card("Etapas pendentes",rows.join("")||empty("Sem tarefas pendentes."));
+}
+
+function accounts(actor) {
+  const invites = actor.role==="admin" ? card("Lista de e-mails autorizados",dataLine("Autorize endereços fictícios antes do cadastro. A aprovação do perfil acontece depois da confirmação simulada.","muted")+
+    form("allow","Autorizar e-mail",field("email","E-mail fictício","email",'required placeholder="participante@flowact.test"'))+
+    state.invites.filter(i=>!i.archived).map(i => '<div class="event inline"><b>'+esc(i.email)+'</b>'+chip(i.enabled?"ativo":"inativo")+
+      form(i.enabled?"revoke":"allow",i.enabled?"Revogar":"Reautorizar",hidden("email",i.email),"mini-form")+
+      (i.enabled?"":form("archive","Remover da lista",hidden("email",i.email),"mini-form"))+'</div>').join("")) : "";
+  const people = state.people.filter(p=>!p.archived && p.role!=="admin" && (actor.role==="admin"||p.role!=="gerente"));
+  const review = people.map(p => {
+    const roles = actor.role==="admin" ? ["solicitante","equipe","gerente"] : ["solicitante","equipe"];
+    const statuses = ["ativo","inativo","recusado"];
+    return disclosure(p.name+" · "+label(p.status),dataLine(p.email+" · "+p.job+" · "+(p.confirmed?"E-mail confirmado":"E-mail a confirmar"))+
+      dataLine("Lotação solicitada: "+unitName(p.requested||p.unit),"muted")+
+      form("reviewPerson","Salvar decisão",hidden("id",p.id)+pick("role","Perfil de acesso",listOf(roles),p.role,null,true)+
+        pick("status","Situação",listOf(statuses),p.status==="pendente"?"ativo":p.status,null,true)+
+        pick("unit","Lotação autorizada",optionsUnits(!!p.requested),p.unit||p.requested,"Selecione")+
+        check("traffic","Gestor de tráfego",p.traffic))+
+      (enabledPerson(p)&&p.role==="equipe"?form("capability","Salvar capacidade",hidden("id",p.id)+check("enabled","Responsável por assinaturas",p.subscriptions)):""));
+  }).join("");
+  return areaTitle("Equipe e autorizações","Gerencie convites, lotações, perfis ativos e capacidades operacionais.")+
+    '<div class="stack">'+invites+card("Revisão de cadastros",review||empty("Sem contas para revisar."))+
+    card("Unidades e setores",disclosure("Ver estrutura cadastrada",state.units.map(u=>dataLine(unitName(u.id)+" · "+label(u.kind))).join(""))+
+      form("unit","Cadastrar lotação",field("name","Nome","text",'required maxlength="150"')+
+        pick("kind","Tipo",listOf(["unidade","sede","filial","setor"]),"","Selecione",true)+
+        pick("parent","Lotação superior",optionsUnits(),"","Nenhuma")))+'</div>';
+}
+function finance(actor) {
+  const budgets = admin(actor) ? card("Orçamento mensal",entries(state.budgets).sort().map(([when,amount]) => {
+    const used = monthlySpend(state,when);
+    const tied = committed(state,when);
+    return dataLine(when+" · Orçamento "+money(amount)+" · Investido "+money(used)+" · Reserva "+money(tied-used)+" · Saldo "+money(amount-tied));
+  }).join("")+form("campaignBudget","Definir orçamento",currentMonth()+amountField("Valor em R$",true)))+
+    card("Aprovar campanha e reservar valor",form("campaignNew","Aprovar e reservar",field("name","Campanha","text",'required maxlength="180"')+
+      pick("demand","Demanda aprovada",state.demands.filter(d=>[...execution,"concluida"].includes(d.status)).map(d=>[d.id,d.code+" · "+d.title]),"","Selecione",true)+
+      pick("person","Gestor de tráfego",optionsTeam(true),"","Selecione",true)+currentMonth()+amountField())) : "";
+  const campaigns = state.campaigns.filter(c=>admin(actor)||c.manager===actor.id).map(c=>{
+    const f = (action,title,fields="") => form(action,title,hidden("id",c.id)+fields);
+    const summary = chip(c.status)+dataLine(c.month+" · Gestor: "+personName(c.manager))+
+      dataLine("Autorizado "+money(c.authorized)+" · Investido "+money(sum(c.spends,"amount"))+" · Reserva "+money(closed(c)?0:c.authorized-sum(c.spends,"amount")))+
+      (c.results?dataLine(c.results,"pre-wrap"):"")+
+      c.spends.map(spend=>dataLine(dateLabel(spend.date)+" · "+money(spend.amount)+" "+spend.note)).join("");
+    let actions = "";
+    if (admin(actor) && !closed(c)) {
+      if (c.status==="conferencia") actions += f("campaignConfirm","Conferir e liberar reserva",text("note","Observações"));
+      actions += disclosure("Transferir gestor",f("campaignTransfer","Transferir",pick("person","Gestor",optionsTeam(true),c.manager,"Selecione",true)+text("note","Motivo",true)))+
+        disclosure("Cancelar campanha",f("campaignCancel","Cancelar e liberar reserva",text("note","Motivo",true)));
+    }
+    if (!admin(actor)) {
+      if (c.status==="aprovada") actions += dataLine("O material vinculado precisa estar entregue para iniciar a campanha.","muted")+f("campaignStart","Colocar no ar");
+      if (c.status==="no_ar") actions += disclosure("Registrar gasto",f("campaignSpend","Registrar gasto",amountField()+todayField("Data do gasto")+text("note","Descrição")))+
+        disclosure("Registrar indicadores",f("campaignMetrics","Salvar indicadores",todayField()+field("platform","Plataforma","text",'required maxlength="80"')+
+          entries(metricKeys).map(([key,title])=>field(key,title,"number",'required min="0" value="0" step="1"')).join("")))+
+        disclosure("Enviar para conferência",f("campaignFinish","Enviar para conferência",text("note","Resultados e relatório final",true)));
+      if (["aprovada","no_ar"].includes(c.status)) actions += disclosure("Solicitar aumento",f("increase","Solicitar aumento",amountField()+text("note","Justificativa",true,2000)));
+    }
+    const increases = c.increases.map(r => '<div class="event">'+dataLine("Aumento "+money(r.amount)+" · "+label(r.status)+" · "+r.note)+
+      (admin(actor)&&r.status==="pendente"&&["aprovada","no_ar"].includes(c.status) ?
+        f("increaseDecision","Registrar decisão",hidden("request",r.id)+pick("decision","Decisão",listOf(["aprovada","recusada"]),"","Selecione",true)):"")+'</div>').join("");
+    const indicators = c.metrics.map(m=>dataLine(dateLabel(m.date)+" · "+m.platform+" · "+entries(metricKeys).map(([key,title])=>title+" "+m[key]).join(" · "))).join("");
+    return card(c.name,summary+actions+increases+indicators);
+  }).join("");
+  return areaTitle("Tráfego pago e orçamento","Acompanhe reservas, gastos, indicadores e conferência de campanhas.")+
+    '<div class="stack">'+budgets+(campaigns||card("Campanhas",empty("Nenhuma campanha disponível.")))+'</div>';
+}
+function subscriptions(actor) {
+  const summary = admin(actor) ? card("Orçamento de assinaturas",entries(state.expense).sort().map(([when,amount])=>
+    dataLine(when+" · Orçamento "+money(amount)+" · Pago "+money(paid(state,when))+" · Saldo "+money(amount-paid(state,when)))).join("")+
+    form("subBudget","Definir orçamento",currentMonth()+amountField("Valor em R$",true))) :
+    card("Solicitar nova assinatura",form("subNew","Enviar para aprovação",field("name","Ferramenta","text",'required maxlength="150"')+
+      field("category","Categoria","text",'required maxlength="150"')+text("purpose","Finalidade",true,2000)+amountField("Valor na moeda selecionada")+
+      pick("currency","Moeda",[["BRL","BRL"],["USD","USD"]],"BRL",null,true)+pick("frequency","Periodicidade",[["mensal","Mensal"],["anual","Anual"]],"mensal",null,true)+
+      field("renewal","Renovação","date","required")+check("automatic","Renovação automática")+field("licenses","Licenças","number",'required min="1" max="100000" value="1"')+
+      field("alert","Avisar dias antes","number",'required min="0" max="90" value="7"')+field("receipt","Link HTTPS de comprovantes","url")));
+  const requests = state.subRequests.map(r=>'<div class="event"><b>'+esc(r.name)+'</b> '+chip(r.status)+dataLine(label(r.kind)+" · "+personName(r.actor),"muted")+
+    (r.note?dataLine(r.note):"")+(admin(actor)&&r.status==="pendente"&&r.actor!==actor.id?
+    form("subDecision","Registrar decisão",hidden("id",r.id)+pick("decision","Decisão",listOf(["aprovada","recusada"]),"","Selecione",true)+text("note","Justificativa",false,2000)):"")+'</div>').join("");
+  const active = state.subscriptions.map(s=>{
+    const alert = s.active && s.renewal<=offset(s.alert);
+    const payments = state.payments.filter(p=>p.target===s.id).map(p=>dataLine(dateLabel(p.date)+" · "+money(p.amount)+" · "+p.receipt,"url")).join("");
+    const f = (a,t,x="") => form(a,t,hidden("id",s.id)+x);
+    return card(s.name,chip(s.active?"ativo":"cancelada")+dataLine(s.category+" · "+s.purpose)+
+      dataLine(s.currency+" "+(s.amount/100).toFixed(2)+" / "+s.frequency+" · "+s.licenses+" licença(s) · "+(s.automatic?"Renovação automática":"Renovação manual"))+
+      dataLine("Renovação: "+dateLabel(s.renewal)+(alert?" · Atenção ao vencimento":""),alert?"warning":"muted")+payments+
+      (s.active ? disclosure("Registrar pagamento",f("subPay","Registrar pagamento",amountField()+todayField("Data do pagamento")+field("receipt","Comprovante HTTPS","url","required"))) : "")+
+      (s.active&&!admin(actor)?disclosure("Solicitar alteração ou cancelamento",f("subChange","Solicitar alteração",amountField("Valor na moeda original")+field("renewal","Nova renovação","date","required"))+
+        f("subCancel","Solicitar cancelamento")):""));
+  }).join("");
+  return areaTitle("Assinaturas e despesas recorrentes","Gerencie licenças, renovações, aprovações e pagamentos do cenário fictício.")+
+    '<div class="stack">'+summary+card("Solicitações de contratação / alteração",requests||empty("Nenhuma solicitação."))+active+'</div>';
+}
+function reports(actor) {
+  const rows = filtered(actor,query);
+  const metrics = state.campaigns.filter(c=>rows.some(d=>d.id===c.demand)).flatMap(c=>c.metrics).map(m=>
+    dataLine(dateLabel(m.date)+" · "+m.platform+" · "+entries(metricKeys).map(([key,title])=>title+" "+m[key]).join(" · ")));
+  const complete = rows.filter(d=>d.status==="concluida").length;
+  const late = rows.filter(d=>d.due && d.due<today() && !terminal.includes(d.status)).length;
+  return areaTitle("Relatórios e indicadores","Consulte os resultados de acordo com as permissões do perfil.",button("Exportar CSV filtrado","csv"))+
+    '<div class="stack">'+card("Filtros",filterForm(actor,true))+card("Resultados",dataLine(rows.length+" demandas · "+complete+" concluídas · "+late+" atrasadas")+
+      (rows.map(row).join("")||empty("Nenhum resultado.")))+card("Desempenho de campanhas",metrics.join("")||empty("Nenhum indicador disponível para os filtros."))+'</div>';
+}
+function notices(actor) {
+  const items = state.notices.filter(item=>item.recipient===actor.id);
+  return areaTitle("Notificações internas","Veja as atualizações das suas demandas e decisões.")+
+    card("Caixa de entrada",items.map(item=>'<div class="event"><strong>'+esc(item.text)+'</strong>'+dataLine(dateLabel(item.at)+" · "+(item.read?"Lida":"Nova"),"muted")+
+      (demandList(actor).some(d=>d.id===item.demand)?button("Abrir demanda","open",item.demand):"")+
+      (item.read?"":form("readNotice","Marcar como lida",hidden("id",item.id),"mini-form"))+'</div>').join("")||empty("Nenhuma notificação."));
+}
+function auditPage() {
+  return areaTitle("Auditoria administrativa","Consulte quem realizou cada operação e quando ela ocorreu.")+
+    card("Histórico",state.audit.map(e=>'<div class="event"><strong>'+esc(e.action)+'</strong>'+dataLine(personName(e.actor)+" · "+new Date(e.at).toLocaleString("pt-BR")+" · "+e.target,"muted")+
+      (e.note?dataLine(e.note,"pre-wrap"):"")+'</div>').join("")||empty("Sem eventos."));
+}
+function portfolio() {
+  const recipes = [
+    ["Demandas e produção","Abra como Ravi e crie uma solicitação. Troque para Ada, peça complemento ou faça a triagem. Como Noah, conclua as fases e envie o material. Ada aprova ou devolve para ajustes; Noah entrega; Ravi confirma o recebimento."],
+    ["Controle de tráfego e orçamento","Como Ada, verifique a reserva da campanha Inscrições abertas. Como Íris, inicie a campanha, registre gasto e indicadores, peça aumento e envie para conferência. Ada decide o aumento e a conferência."],
+    ["Assinaturas e despesas","Como Íris, solicite uma contratação ou alteração. Como Ada, decida a solicitação e defina o orçamento. Registre um pagamento em reais com um link HTTPS fictício e confira o aviso de renovação."],
+    ["Equipe, acesso e rastreabilidade","Como Ada, autorize um e-mail fictício. Use Trocar perfil para cadastrar e confirmar o e-mail. Ada libera a lotação e o perfil. Confira notificações, relatórios e a auditoria das operações."],
+  ];
+  return areaTitle("Roteiro da demonstração","Explore os módulos a partir do papel de cada pessoa na operação.",button("Trocar perfil","profiles","",true))+
+    '<div class="dashboard-grid">'+recipes.map(([title,description])=>card(title,dataLine(description))).join("")+'</div>'+
+    '<div class="section-gap">'+card("Do piloto à demonstração",dataLine("O piloto reuniu portal de solicitações, distribuição de trabalho, aprovações, controle de orçamento, despesas recorrentes e administração de acessos.")+
+    dataLine("Esta recriação mostra o trabalho de modelagem de fluxos, permissões, validações de negócio, acompanhamento operacional e interface. Perfis, verificação de acesso, arquivos de referência e registros usam a simulação no navegador.")+
+    button("Restaurar cenário fictício","reset"))+'</div>';
+}
+function accountGate() {
+  const p = match(state.people,user);
+  const title = !p ? "Acesse o cenário fictício" : !p.confirmed ? "Confirme o e-mail fictício" :
+    p.status==="pendente" ? "Cadastro aguardando aprovação" : isAdminRole(p.role)&&p.status==="ativo" ? "Verificação de acesso" : "Perfil sem acesso ativo";
+  const description = !p?"Selecione um perfil para navegar pela operação.":p.name+" · "+p.email+" · "+label(p.status);
+  const action = p&&!p.confirmed&&!p.archived ?
+    form("confirmEmail","Simular confirmação de e-mail","","mini-form") : "";
+  return areaTitle(title,description,button("Selecionar perfil","profiles","",true))+action+portfolio();
+}
+function profileDialog() {
+  const profiles = state.people.filter(p=>!p.archived).map(p=>[p.id,p.name+" · "+label(p.role)+(p.traffic?" / Tráfego":"")+(p.subscriptions?" / Assinaturas":"")+
+    (p.status!=="ativo"?" / "+label(p.status):"")]);
+  $("#dialog-title").textContent = "Trocar perfil da demonstração";
+  $("#dialog-content").innerHTML = dataLine("Para administração ou gerência, use o código fictício 123456. As operações anteriores ficam neste navegador.","muted")+
+    form("login","Entrar no cenário",pick("id","Perfil",profiles,user,"Selecione",true)+field("code","Código fictício para gestão","text",'maxlength="6" inputmode="numeric"'))+
+    disclosure("Acesso por e-mail fictício",dataLine("Use o endereço de um perfil de demonstração e a credencial inicial FlowAct-Demo!26.","muted")+
+      form("loginEmail","Entrar com credencial fictícia",field("email","E-mail do cenário","email",'required placeholder="requester@flowact.test"')+
+      field("password","Credencial de demonstração","text",'required autocomplete="off"')+field("code","Código fictício para gestão","text",'maxlength="6" inputmode="numeric"')))+
+    disclosure("Simular recuperação de acesso",form("recover","Gerar credencial fictícia",field("email","E-mail fictício confirmado","email","required")))+
+    disclosure("Cadastrar um novo participante fictício",form("signup","Solicitar cadastro",field("name","Nome fictício","text",'required maxlength="150"')+
+      field("email","E-mail autorizado","email",'required placeholder="participante@flowact.test"')+field("job","Cargo","text",'required maxlength="150"')+
+      pick("unit","Setor",optionsUnits(true),"","Selecione",true)));
+  if (!$("#demo-dialog").open) $("#demo-dialog").showModal();
+}
+function csv(actor) {
+  const items = current==="requests" && !admin(actor)?demandList(actor).filter(d=>d.requester===actor.id):demandList(actor);
+  const rows = [["Protocolo","Título","Tipo","Status","Lotação","Prazo"],...filtered(actor,query,items).map(d=>
+    [d.code,d.title,types[d.kind][0],label(d.status),unitName(d.unit),d.due||d.desired])];
+  const cell = value => '"'+String(value).replace(/^\s*[=+\-@]/,"'$&").replaceAll('"','""')+'"';
+  const url = URL.createObjectURL(new Blob(["\ufeff",rows.map(row=>row.map(cell).join(";")).join("\r\n")],{type:"text/csv;charset=utf-8"}));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "flowact-demo-"+(current==="reports"?"relatorio":"demandas")+".csv";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function render() {
+  const actor = currentActor();
+  const person = match(state.people,user);
+  const available = pagesFor(actor);
+  if (actor && !available.includes(current) && !["new","detail"].includes(current)) current = "dashboard";
+  const title = !actor?"Acesso":pageDefs[current]?.[0]||({new:"Nova solicitação",detail:"Detalhes da demanda"}[current] ?? "FlowAct");
+  $("#page-title").textContent = title;
+  $("#profile-name").textContent = person?.name || "Selecionar perfil";
+  $("#profile-role").textContent = person ? label(person.role) + (person.traffic ? " · Tráfego" : "") : "Demo interativa";
+  $("#profile-avatar").textContent = person ? person.name.split(" ").slice(0,2).map(word=>word[0]).join("") : "FA";
+  $("#search-form").hidden = !actor;
+  $("#quick-search").value = query.search || "";
+  $("#side-nav").innerHTML = available.map(page=>{
+    const [title,icon] = pageDefs[page];
+    const unread = page==="notices" ? state.notices.filter(n=>n.recipient===actor?.id&&!n.read).length : 0;
+    const active = actor ? (current==="detail"?(actor.role==="solicitante"?"requests":"demands"):current==="new"?"requests":current) : "about";
+    return '<button type="button" '+(active===page?'aria-current="page" ':"")+'data-command="page" data-value="'+page+'" aria-label="'+esc(page==="dashboard"&&actor?.role==="equipe"?"Minha mesa":title)+'"><span class="nav-icon" aria-hidden="true">'+icon+'</span><span class="nav-label">'+
+      esc(page==="dashboard"&&actor?.role==="equipe"?"Minha mesa":title)+'</span>'+(unread?'<span class="nav-badge">'+unread+'</span>':"")+'</button>';
+  }).join("");
+  const renderers = {dashboard,requests:workflow,demands:workflow,new:renderNew,detail:a=>demandDetail(a,match(state.demands,selected)),
+    tasks:taskList,accounts,finance,subscriptions,reports,audit:auditPage,notices,about:portfolio};
+  $("#page-content").innerHTML = actor ? renderers[current](actor) : accountGate();
+  const noticeBox = $("#notice");
+  noticeBox.textContent = message;
+  noticeBox.classList.toggle("error",problem);
+}
+document.addEventListener("click",event=>{
+  const command = event.target.closest("[data-command]");
+  if (!command) return;
+  const {command:key,value} = command.dataset;
+  const actor = currentActor();
+  if (key==="page") {
+    if (pagesFor(actor).includes(value)) navTo(value);
+  } else if (key==="new" && actor && !admin(actor)) navTo("new");
+  else if (key==="open" && actor && demandList(actor).some(d=>d.id===Number(value))) {
+    selected = Number(value); current = "detail"; message = ""; render(); $("#page-content").focus();
+  } else if (key==="profiles") profileDialog();
+  else if (key==="view") { view = value; render(); }
+  else if (key==="clear") { query = {}; render(); }
+  else if (key==="csv" && actor) csv(actor);
+  else if (key==="indicator" && actor) {
+    navTo(actor.role==="solicitante"?"requests":"demands");
+    view = "list";
+    query = value==="late"?{late:"on"}:value==="vacancy"?{kind:"vaga",openOnly:true}:{status:value};
+    render();
+  } else if (key==="reset") {
+    $("#dialog-title").textContent = "Restaurar cenário fictício?";
+    $("#dialog-content").innerHTML = dataLine("As alterações feitas nesta demonstração serão descartadas.")+
+      form("reset","Restaurar cenário","","mini-form");
+    $("#demo-dialog").showModal();
+  } else if (key==="closeDialog") $("#demo-dialog").close();
+  else if (key==="refresh") {
+    state = read() || state;
+    message = "Cenário atualizado.";
+    problem = false;
+    render();
+  } else if (key==="collapse") {
+    const layout = $(".layout");
+    const collapsed = layout.classList.toggle("compact-menu");
+    command.setAttribute("aria-expanded",String(!collapsed));
+    command.setAttribute("aria-label",collapsed?"Expandir menu":"Recolher menu");
+  } else if (key==="logout") { session("",false); navTo("about"); }
+});
+document.addEventListener("change",event=>{
+  if (event.target.name!=="kind" || event.target.form?.dataset.action!=="createDemand") return;
+  const kind = event.target.value;
+  $("#brief-fields").hidden = !kind || !briefFields[kind].length;
+  $("#brief-inputs").innerHTML = kind ? detailsFields(kind) : "";
+});
+document.addEventListener("submit",event=>{
+  const f = event.target;
+  const action = f.dataset.action;
+  if (!action) return;
+  event.preventDefault();
+  const p = Object.fromEntries(new FormData(f));
+  const modal = f.closest("dialog");
+  try {
+    problem = false;
+    if (action==="search") {
+      const actor = currentActor();
+      if (!actor) return;
+      current = actor.role==="solicitante"?"requests":"demands";
+      view = "list";
+      query = {search:p.search};
+      message = "";
+    } else if (action==="filter") {
+      if (p.from && p.to) requireRule(p.from<=p.to,"A data inicial deve vir antes da data final.");
+      query = {...p,search:query.search};
+      message = "";
+    } else if (action==="reset") {
+      state = seed(); session("admin",true); current = "dashboard"; query = {}; selected = null; view = "kanban";
+      message = "Cenário restaurado."+persist();
+    } else message = syncAndRun(action,p);
+    if (modal?.open) modal.close();
+    render();
+    $("#page-content").focus({preventScroll:true});
+  } catch(error) {
+    problem = true;
+    message = error.message;
+    const errorBox = modal ? $("#dialog-error") : $("#notice");
+    errorBox.textContent = message;
+    errorBox.classList.add("error");
+    errorBox.scrollIntoView({block:"nearest"});
+  }
+});
+$("#demo-dialog").addEventListener("close",()=>{ $("#dialog-error").textContent = ""; });
+window.addEventListener("storage",event=>{
+  if (event.key!==versionKey) return;
+  state = read() || seed();
+  message = "O cenário foi atualizado em outra aba.";
+  problem = false;
+  render();
+});
+render();
+})();
 </script>
 </body>
 </html>
