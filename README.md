@@ -10,6 +10,15 @@ Este é meu portfólio de desenvolvimento de software. Aqui você encontra o est
 
 ## Projetos em destaque
 
+### Projetos Java
+
+| Projeto | O que demonstra |
+| --- | --- |
+| [Stock Ledger](projetos-java/stock-ledger/) | API REST com Java 21, Spring Boot, Spring JDBC e Flyway. Registra movimentações de estoque com idempotência e impede que retiradas simultâneas consumam o mesmo saldo. |
+| [Reconciliador](projetos-java/reconciliador/) | Aplicação de linha de comando com Picocli e Apache Commons CSV. Concilia pagamentos com `BigDecimal`, identifica divergências e gera um relatório CSV. |
+
+Os dois projetos incluem testes e exemplos de execução. [Ver a coleção Java](projetos-java/)
+
 ### MiniLang · Compilador e interpretador didático
 
 Projeto em equipe da disciplina de Linguagens Formais e Compiladores, implementado em **Python**. A MiniLang executa programas com variáveis, expressões, condicionais e laços. O código-fonte passa pela análise léxica e sintática, pela construção da árvore sintática (AST) e pela interpretação.
@@ -71,7 +80,7 @@ Descreva o problema, o que você implementou e o resultado. Informe as tecnologi
 ## Tecnologias e práticas
 
 - **Python** · Projeto em equipe com interface de linha de comando, testes automatizados e documentação técnica.
-- **Java** · Formação complementar com exercícios e projetos de programação.
+- **Java 21** · APIs REST com Spring Boot, transações com Spring JDBC e processamento de arquivos em linha de comando.
 
 ## Formação complementar
 
