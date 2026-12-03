@@ -32,9 +32,11 @@ O [programa de exemplo](https://github.com/rafixsftpsantos-png/minilang-compilad
 
 ### FlowAct
 
-Desenvolvi o FlowAct para entrega a um cliente.
+Desenvolvi um piloto para organizar as demandas de uma equipe de marketing, da abertura de solicitações até o acompanhamento da produção e das aprovações. O trabalho incluiu cadastro de usuários, perfis de acesso e armazenamento em banco de dados.
 
-<!-- Quando houver material público do FlowAct, acrescente uma frase sobre o problema resolvido, sua contribuição e o link da demonstração. -->
+Para o portfólio, recriei o fluxo principal em uma demo independente com quadro Kanban, filtros por equipe e indicadores. Você pode criar uma solicitação fictícia, avançá-la até a aprovação e restaurar os exemplos. As alterações ficam no navegador.
+
+[Arquivo da demonstração](https://github.com/rafixsftpsantos-png/rafixsftpsantos-png/blob/main/FlowAct-demo/index.html) · No GitHub, use **Download raw file** e abra o arquivo `index.html` no navegador.
 
 <!--
 Para adicionar um projeto, copie este bloco para fora do comentário e preencha:
