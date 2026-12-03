@@ -30,7 +30,7 @@ Este é meu portfólio de desenvolvimento de software. Aqui você encontra o est
   <a href="https://openai.com/codex/" title="Codex"><img src="https://raw.githubusercontent.com/backnotprop/orchestrator/583acf4b469b91131f96ae2136797749c788b4c7/assets/providers/codex-icon-light.png" width="36" height="36" alt="Codex"></a>
 </p>
 
-Uso **ChatGPT e Codex** para automatizar tarefas repetitivas, refatorar e revisar código, criar testes automatizados e elaborar documentação técnica. Valido as mudanças executando os testes e conferindo as regras de negócio.
+Uso **ChatGPT e Codex** para automatizar tarefas repetitivas, explorar alternativas de implementação, propor testes e documentar decisões técnicas. Antes de integrar mudanças, reviso o código, executo os testes e confiro as regras de negócio.
 
 ## Projetos em destaque
 
