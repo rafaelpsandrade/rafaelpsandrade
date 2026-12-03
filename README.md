@@ -34,7 +34,13 @@ O [programa de exemplo](https://github.com/rafixsftpsantos-png/minilang-compilad
 
 Desenvolvi um piloto para organizar as demandas de uma equipe de marketing, da abertura de solicitações até o acompanhamento da produção e das aprovações. O trabalho incluiu cadastro de usuários, perfis de acesso e armazenamento em banco de dados.
 
-Para o portfólio, recriei o layout da versão final em uma demo independente, com menu lateral, dashboard e busca por título ou protocolo. No quadro de demandas, você pode alternar entre Kanban e lista, filtrar por equipe e acompanhar uma solicitação fictícia da abertura ao encerramento. As alterações ficam no navegador.
+Para o portfólio, recriei o FlowAct em um cenário fictício com o layout da versão final. A demonstração permite alternar entre administração, gerência, equipe e solicitante para acompanhar o processo de ponta a ponta.
+
+- **Produção e aprovações** · Briefing por tipo de solicitação, triagem, distribuição de tarefas por fase, revisão, entrega e confirmação.
+- **Controles operacionais** · Campanhas com orçamento, reservas, gastos e conferência. Assinaturas com solicitação, aprovação, pagamentos e alertas de renovação.
+- **Acesso e rastreabilidade** · Convites, confirmação simulada, permissões por perfil, notificações, auditoria e relatórios com exportação CSV.
+
+Abra **Roteiro da demo** para ver quais perfis usar em cada fluxo. As ações usam dados fictícios e ficam no navegador.
 
 [Arquivo da demonstração](https://github.com/rafixsftpsantos-png/rafixsftpsantos-png/blob/main/FlowAct-demo/index.html) · No GitHub, use **Download raw file** e abra o arquivo `index.html` no navegador.
 
