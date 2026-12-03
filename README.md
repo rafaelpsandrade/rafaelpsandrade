@@ -23,6 +23,10 @@ Este é meu portfólio de desenvolvimento de software. Aqui você encontra o est
   <a href="https://flowact-portfolio.pages.dev/" title="Cloudflare Pages"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/cloudflare/cloudflare-original.svg" width="36" height="36" alt="Cloudflare Pages"></a>
 </p>
 
+### Ferramentas de desenvolvimento
+
+Uso **ChatGPT e Codex** para automatizar tarefas repetitivas, refatorar e revisar código, criar testes automatizados e elaborar documentação técnica. Valido as mudanças executando os testes e conferindo as regras de negócio.
+
 ## Projetos em destaque
 
 ### Projetos Java
