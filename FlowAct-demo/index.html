@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Demonstração independente de um fluxo de demandas de marketing, com dados fictícios.">
+<title>FlowAct Demo | Demandas de marketing</title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #101521; color: #f1f4ff; --muted: #b5bfd2; --line: #38435a; --accent: #bff778; --panel: #1a2334; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { width: min(1180px, 100% - 2rem); margin: 0 auto; padding: 2rem 0 3rem; }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: clamp(2.4rem, 7vw, 4.8rem); line-height: 1.05; letter-spacing: -.055em; margin: .8rem 0; }
+  h2 { font-size: 1.3rem; }
+  h3 { font-size: 1.05rem; }
+  p { line-height: 1.55; }
+  header { padding: clamp(1.25rem, 4vw, 2.75rem); border: 1px solid var(--line); border-radius: 1.5rem; background: linear-gradient(120deg, #202d40, #172033 60%, #203328); }
+  .brand { color: var(--accent); font-weight: 700; }
+  .intro, .muted, small { color: var(--muted); }
+  .intro { max-width: 40rem; }
+  .toolbar, .heading, .actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; justify-content: space-between; }
+  .toolbar { margin-top: 1.4rem; justify-content: flex-start; }
+  button, select, input, textarea { font: inherit; }
+  button, select, input, textarea { border: 1px solid #63728a; border-radius: .55rem; color: inherit; background: #131b29; padding: .58rem .75rem; }
+  button { cursor: pointer; }
+  button:hover { background: #2b3950; }
+  .primary { background: var(--accent); color: #172513; border-color: var(--accent); font-weight: 700; }
+  .primary:hover { background: #d2ff9d; }
+  :focus-visible { outline: 3px solid #9ad8ff; outline-offset: 3px; }
+  .metrics, .board, .comparison { display: grid; gap: .85rem; }
+  .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 1rem 0 1.7rem; }
+  .metric, .column, .comparison article { border: 1px solid var(--line); border-radius: .85rem; background: var(--panel); padding: 1rem; }
+  .metric dt { color: var(--muted); }
+  .metric dd { margin: .25rem 0 0; font-size: 1.75rem; font-weight: 700; }
+  .board { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: .85rem; }
+  .column { padding: .8rem; }
+  .column .heading { align-items: baseline; margin: .1rem 0 .75rem; }
+  .ticket { margin-top: .65rem; padding: .8rem; background: #111a2a; border: 1px solid var(--line); border-radius: .7rem; overflow-wrap: anywhere; }
+  .ticket p { margin: .35rem 0 .55rem; }
+  .ticket button { width: 100%; text-align: left; margin-top: .65rem; }
+  .case { margin-top: 1.9rem; }
+  .comparison { margin-top: .85rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .comparison p { margin-top: .5rem; }
+  dialog { width: min(32rem, calc(100% - 2rem)); padding: 1.25rem; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 1rem; }
+  dialog::backdrop { background: #080d18c9; }
+  form label { display: grid; gap: .3rem; margin: .8rem 0; }
+  textarea { resize: vertical; }
+  .actions { justify-content: flex-end; }
+  #notice { min-height: 1.55em; margin-top: .5rem; color: var(--accent); }
+  @media (max-width: 880px) { .board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 540px) {
+    .board, .comparison { grid-template-columns: 1fr; }
+    .metric { padding: .65rem; }
+    .metric dt { font-size: .875rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="brand">FlowAct Demo</p>
+    <h1>Demandas de marketing</h1>
+    <p class="intro">Crie uma solicitação e acompanhe o fluxo de produção, revisão e aprovação. Os exemplos são fictícios e as alterações ficam no navegador.</p>
+    <div class="toolbar">
+      <button type="button" class="primary" id="new-request">Nova solicitação</button>
+      <button type="button" id="restore">Restaurar exemplos</button>
+    </div>
+  </header>
+
+  <dl class="metrics" aria-label="Indicadores do quadro">
+    <div class="metric"><dt>Solicitações</dt><dd id="total">0</dd></div>
+    <div class="metric"><dt>Em revisão</dt><dd id="reviewing">0</dd></div>
+    <div class="metric"><dt>Aprovadas</dt><dd id="approved">0</dd></div>
+  </dl>
+
+  <section aria-labelledby="board-title">
+    <div class="heading">
+      <h2 id="board-title" tabindex="-1">Quadro de demandas</h2>
+      <label>Equipe <select id="filter"><option value="">Todas</option><option>Conteúdo</option><option>Design</option><option>Comunicação</option></select></label>
+    </div>
+    <p role="status" id="notice"></p>
+    <div class="board" id="board"></div>
+  </section>
+
+  <section class="case" aria-labelledby="case-title">
+    <h2 id="case-title">Do projeto para cliente à demonstração</h2>
+    <div class="comparison">
+      <article><h3>Piloto para cliente</h3><p class="muted">O piloto reuniu solicitações de marketing, acompanhamento da produção e aprovações. O trabalho incluiu cadastro de usuários, perfis de acesso e armazenamento em banco de dados.</p></article>
+      <article><h3>Demo de portfólio</h3><p class="muted">Recriei o fluxo principal em um quadro interativo com filtros e indicadores. Os registros são fictícios, podem ser restaurados e ficam no navegador.</p></article>
+    </div>
+  </section>
+</main>
+
+<dialog id="request-dialog" aria-labelledby="dialog-title">
+  <form id="request-form">
+    <h2 id="dialog-title">Nova solicitação</h2>
+    <p class="muted">Use informações fictícias.</p>
+    <label>Título <input name="title" maxlength="80" required autofocus></label>
+    <label>Equipe
+      <select name="team" required>
+        <option value="">Selecione</option><option>Conteúdo</option><option>Design</option><option>Comunicação</option>
+      </select>
+    </label>
+    <label>Descrição <textarea name="description" rows="3" maxlength="180" required></textarea></label>
+    <div class="actions">
+      <button type="button" id="cancel-request">Cancelar</button>
+      <button type="submit" class="primary">Criar solicitação</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="restore-dialog" aria-labelledby="restore-title">
+  <form method="dialog">
+    <h2 id="restore-title">Restaurar exemplos?</h2>
+    <p class="muted">Suas alterações nesta demonstração serão descartadas.</p>
+    <div class="actions">
+      <button value="cancel" autofocus>Cancelar</button>
+      <button class="primary" value="restore">Restaurar</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+  const stages = [
+    { label: "Recebidas", action: "Iniciar produção" },
+    { label: "Em produção", action: "Enviar para revisão" },
+    { label: "Em revisão", action: "Aprovar" },
+    { label: "Aprovadas" },
+  ];
+  const samples = [
+    { id: "sample-1", title: "Cartaz da feira de leitura", team: "Design", description: "Criar uma peça para divulgação no mural.", stage: 0 },
+    { id: "sample-2", title: "Newsletter de dezembro", team: "Conteúdo", description: "Preparar a edição com a agenda do mês.", stage: 1 },
+    { id: "sample-3", title: "Convite para oficina", team: "Comunicação", description: "Revisar o texto e as instruções de inscrição.", stage: 2 },
+    { id: "sample-4", title: "Identidade do boletim", team: "Design", description: "Definir o modelo de capa para as próximas edições.", stage: 3 },
+  ];
+  const storageKey = "flowact-demo-portfolio-v1";
+  const board = document.querySelector("#board");
+  const boardTitle = document.querySelector("#board-title");
+  const filter = document.querySelector("#filter");
+  const notice = document.querySelector("#notice");
+  const requestDialog = document.querySelector("#request-dialog");
+  const restoreDialog = document.querySelector("#restore-dialog");
+  const form = document.querySelector("#request-form");
+  const initialRecords = () => samples.map(record => ({ ...record }));
+
+  function readRecords() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey));
+      if (Array.isArray(saved) && saved.every(record =>
+        record && ["id", "title", "team", "description"].every(key => typeof record[key] === "string") &&
+        Number.isInteger(record.stage) && stages[record.stage]
+      )) return saved;
+    } catch {
+      // The example board can run when storage is blocked.
+    }
+    return initialRecords();
+  }
+
+  let records = readRecords();
+
+  function render() {
+    const recordSet = records.filter(record => !filter.value || record.team === filter.value);
+    document.querySelector("#total").textContent = recordSet.length;
+    document.querySelector("#reviewing").textContent = recordSet.filter(record => record.stage === 2).length;
+    document.querySelector("#approved").textContent = recordSet.filter(record => record.stage === 3).length;
+    board.replaceChildren();
+
+    stages.forEach(({ label, action }, stage) => {
+      const column = document.createElement("section");
+      column.className = "column";
+      const heading = document.createElement("div");
+      heading.className = "heading";
+      const title = document.createElement("h3");
+      title.textContent = label;
+      const tickets = recordSet.filter(record => record.stage === stage);
+      const count = document.createElement("small");
+      count.textContent = tickets.length;
+      heading.append(title, count);
+      column.append(heading);
+      if (!tickets.length) {
+        const empty = document.createElement("p");
+        empty.className = "muted";
+        empty.textContent = "Sem solicitações";
+        column.append(empty);
+      }
+      tickets.forEach(record => {
+        const ticket = document.createElement("article");
+        ticket.className = "ticket";
+        const name = document.createElement("strong");
+        name.textContent = record.title;
+        const description = document.createElement("p");
+        description.textContent = record.description;
+        const team = document.createElement("small");
+        team.textContent = record.team;
+        ticket.append(name, description, team);
+        if (action) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = action;
+          button.setAttribute("aria-label", action + " · " + record.title);
+          button.dataset.request = record.id;
+          button.addEventListener("click", () => {
+            record.stage++;
+            save(record.title + " · " + stages[record.stage].label);
+            const nextAction = Array.from(board.querySelectorAll("button")).find(item => item.dataset.request === record.id);
+            (nextAction || boardTitle).focus();
+          });
+          ticket.append(button);
+        }
+        column.append(ticket);
+      });
+      board.append(column);
+    });
+  }
+
+  function save(message) {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(records));
+    } catch {
+      message += " · Alterações disponíveis até fechar ou recarregar a página.";
+    }
+    render();
+    notice.textContent = message;
+  }
+
+  filter.addEventListener("change", () => {
+    render();
+    notice.textContent = filter.value ? "Mostrando solicitações de " + filter.value + "." : "Mostrando todas as equipes.";
+  });
+
+  document.querySelector("#new-request").addEventListener("click", () => {
+    form.reset();
+    requestDialog.showModal();
+  });
+  document.querySelector("#cancel-request").addEventListener("click", () => requestDialog.close());
+  form.addEventListener("input", event => event.target.setCustomValidity(""));
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const title = form.elements.title.value.trim();
+    const description = form.elements.description.value.trim();
+    const emptyField = !title ? form.elements.title : !description ? form.elements.description : null;
+    if (emptyField) {
+      emptyField.setCustomValidity("Preencha o campo com um texto.");
+      emptyField.reportValidity();
+      return;
+    }
+    records.push({ id: "request-" + Date.now() + "-" + records.length, title, description, team: form.elements.team.value, stage: 0 });
+    filter.value = "";
+    requestDialog.close();
+    save("Solicitação criada · " + title);
+    boardTitle.focus();
+  });
+
+  document.querySelector("#restore").addEventListener("click", () => {
+    restoreDialog.returnValue = "";
+    restoreDialog.showModal();
+  });
+  restoreDialog.addEventListener("close", () => {
+    if (restoreDialog.returnValue !== "restore") return;
+    records = initialRecords();
+    filter.value = "";
+    save("Exemplos restaurados.");
+  });
+
+  render();
+</script>
+</body>
+</html>
