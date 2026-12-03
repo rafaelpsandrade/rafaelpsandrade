@@ -52,9 +52,11 @@ Desenvolvi um piloto web para centralizar as solicitações de marketing de um c
 
 #### Demonstração de portfólio
 
-Recriei o layout e os fluxos do piloto em uma versão independente, com dados fictícios salvos no navegador. Em **Roteiro da demo**, você pode trocar de perfil, acompanhar uma solicitação até a entrega e testar regras de produção, orçamento e acesso.
+Recriei o layout e os fluxos do piloto em uma demo independente. O frontend em HTML, CSS e JavaScript roda no **Cloudflare Pages**. O **Supabase Auth** abre uma sessão de visitante, e as operações gravam um cenário fictício no **PostgreSQL**, com isolamento por visitante via RLS.
 
-[Arquivo da demonstração](https://github.com/rafixsftpsantos-png/rafixsftpsantos-png/blob/main/FlowAct-demo/index.html) · No GitHub, use **Download raw file** e abra o arquivo `index.html` no navegador.
+Em **Roteiro da demo**, você pode trocar de perfil, acompanhar uma solicitação até a entrega e testar regras de produção, orçamento e acesso. Os papéis internos são fictícios.
+
+[Experimentar a demonstração online](https://flowact-portfolio.pages.dev/)
 
 <!--
 Para adicionar um projeto, copie este bloco para fora do comentário e preencha:
