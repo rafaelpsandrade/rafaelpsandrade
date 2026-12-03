@@ -2,11 +2,26 @@
 <p align="center"><strong>▶ Desenvolvimento de software · Aplicações web · Banco de dados</strong></p>
 <p align="center">
   <a href="#projetos-em-destaque">Projetos</a> ·
-  <a href="#tecnologias-e-práticas">Tecnologias</a> ·
+  <a href="#linguagens-e-tecnologias">Tecnologias</a> ·
   <a href="#formação-complementar">Formação</a>
 </p>
 
 Este é meu portfólio de desenvolvimento de software. Aqui você encontra o estudo de caso de um projeto para cliente e um trabalho acadêmico em equipe com código e testes.
+
+## Linguagens e tecnologias
+
+<p>
+  <a href="https://github.com/rafaelpsandrade/stock-ledger" title="Java 21"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/java/java-original.svg" width="36" height="36" alt="Java 21"></a> &nbsp;
+  <a href="https://github.com/rafaelpsandrade/stock-ledger" title="Spring Boot"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/spring/spring-original.svg" width="36" height="36" alt="Spring Boot"></a> &nbsp;
+  <a href="https://github.com/rafaelpsandrade/reconciliador" title="Apache Maven"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/maven/maven-original.svg" width="36" height="36" alt="Apache Maven"></a> &nbsp;
+  <a href="https://github.com/rafaelpsandrade/stock-ledger" title="PostgreSQL"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/postgresql/postgresql-original.svg" width="36" height="36" alt="PostgreSQL"></a> &nbsp;
+  <a href="https://github.com/rafaelpsandrade/minilang-compilador-Projetoll-" title="Python"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/python/python-original.svg" width="36" height="36" alt="Python"></a> &nbsp;
+  <a href="https://flowact-portfolio.pages.dev/" title="HTML5"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/html5/html5-original.svg" width="36" height="36" alt="HTML5"></a> &nbsp;
+  <a href="https://flowact-portfolio.pages.dev/" title="CSS3"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/css3/css3-original.svg" width="36" height="36" alt="CSS3"></a> &nbsp;
+  <a href="https://flowact-portfolio.pages.dev/" title="JavaScript"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/javascript/javascript-original.svg" width="36" height="36" alt="JavaScript"></a> &nbsp;
+  <a href="https://flowact-portfolio.pages.dev/" title="Supabase"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/supabase/supabase-original.svg" width="36" height="36" alt="Supabase"></a> &nbsp;
+  <a href="https://flowact-portfolio.pages.dev/" title="Cloudflare Pages"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/cloudflare/cloudflare-original.svg" width="36" height="36" alt="Cloudflare Pages"></a>
+</p>
 
 ## Projetos em destaque
 
@@ -76,11 +91,6 @@ Descreva o problema, o que você implementou e o resultado. Informe as tecnologi
 
 [Código](URL_DO_REPOSITORIO) · [Demonstração](URL_DA_DEMONSTRACAO)
 -->
-
-## Tecnologias e práticas
-
-- **Python** · Projeto em equipe com interface de linha de comando, testes automatizados e documentação técnica.
-- **Java 21** · APIs REST com Spring Boot, transações com Spring JDBC e processamento de arquivos em linha de comando.
 
 ## Formação complementar
 
