@@ -6,7 +6,7 @@
   <a href="#formação-complementar">Formação</a>
 </p>
 
-Este é meu portfólio de desenvolvimento de software. Aqui você encontra o estudo de caso de um projeto para cliente e um trabalho acadêmico em equipe com código, testes e apresentação.
+Este é meu portfólio de desenvolvimento de software. Aqui você encontra o estudo de caso de um projeto para cliente e um trabalho acadêmico em equipe com código e testes.
 
 ## Projetos em destaque
 
@@ -23,7 +23,7 @@ Os dois projetos incluem testes e exemplos de execução. [Ver a coleção Java]
 
 Projeto em equipe da disciplina de Linguagens Formais e Compiladores, implementado em **Python**. A MiniLang executa programas com variáveis, expressões, condicionais e laços. O código-fonte passa pela análise léxica e sintática, pela construção da árvore sintática (AST) e pela interpretação.
 
-[Repositório](https://github.com/rafaelpsandrade/minilang-compilador-Projetoll-) · [Apresentação](https://youtu.be/R7P0IVuBjGA) · [Gramática](https://github.com/rafaelpsandrade/minilang-compilador-Projetoll-/blob/main/docs/gramatica.md)
+[Repositório](https://github.com/rafaelpsandrade/minilang-compilador-Projetoll-) · [Gramática](https://github.com/rafaelpsandrade/minilang-compilador-Projetoll-/blob/main/docs/gramatica.md)
 
 <details>
 <summary>Como rodar o exemplo e os testes</summary>
