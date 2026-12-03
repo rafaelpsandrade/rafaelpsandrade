@@ -14,8 +14,8 @@ Este é meu portfólio de desenvolvimento de software. Aqui você encontra o est
 
 | Projeto | O que demonstra |
 | --- | --- |
-| [Stock Ledger](https://github.com/rafixsftpsantos-png/stock-ledger) | API REST com Java 21, Spring Boot, Spring JDBC e Flyway. Registra movimentações de estoque com idempotência e impede que retiradas simultâneas consumam o mesmo saldo. |
-| [Reconciliador](https://github.com/rafixsftpsantos-png/reconciliador) | Aplicação de linha de comando com Picocli e Apache Commons CSV. Concilia pagamentos com `BigDecimal`, identifica divergências e gera um relatório CSV. |
+| [Stock Ledger](https://github.com/rafaelpsandrade/stock-ledger) | API REST com Java 21, Spring Boot, Spring JDBC e Flyway. Registra movimentações de estoque com idempotência e impede que retiradas simultâneas consumam o mesmo saldo. |
+| [Reconciliador](https://github.com/rafaelpsandrade/reconciliador) | Aplicação de linha de comando com Picocli e Apache Commons CSV. Concilia pagamentos com `BigDecimal`, identifica divergências e gera um relatório CSV. |
 
 Os dois projetos incluem testes e exemplos de execução. [Ver a coleção Java](projetos-java/)
 
@@ -23,7 +23,7 @@ Os dois projetos incluem testes e exemplos de execução. [Ver a coleção Java]
 
 Projeto em equipe da disciplina de Linguagens Formais e Compiladores, implementado em **Python**. A MiniLang executa programas com variáveis, expressões, condicionais e laços. O código-fonte passa pela análise léxica e sintática, pela construção da árvore sintática (AST) e pela interpretação.
 
-[Repositório](https://github.com/rafixsftpsantos-png/minilang-compilador-Projetoll-) · [Apresentação](https://youtu.be/R7P0IVuBjGA) · [Gramática](https://github.com/rafixsftpsantos-png/minilang-compilador-Projetoll-/blob/main/docs/gramatica.md)
+[Repositório](https://github.com/rafaelpsandrade/minilang-compilador-Projetoll-) · [Apresentação](https://youtu.be/R7P0IVuBjGA) · [Gramática](https://github.com/rafaelpsandrade/minilang-compilador-Projetoll-/blob/main/docs/gramatica.md)
 
 <details>
 <summary>Como rodar o exemplo e os testes</summary>
@@ -35,7 +35,7 @@ python -m src.main exemplos/programa_valido.ml
 python -m unittest discover -s tests -v
 ```
 
-O [programa de exemplo](https://github.com/rafixsftpsantos-png/minilang-compilador-Projetoll-/blob/main/exemplos/programa_valido.ml) combina os laços `while` e `for` e imprime `12`.
+O [programa de exemplo](https://github.com/rafaelpsandrade/minilang-compilador-Projetoll-/blob/main/exemplos/programa_valido.ml) combina os laços `while` e `for` e imprime `12`.
 
 </details>
 
