@@ -14,8 +14,8 @@ Este é meu portfólio de desenvolvimento de software. Aqui você encontra o est
 
 | Projeto | O que demonstra |
 | --- | --- |
-| [Stock Ledger](projetos-java/stock-ledger/) | API REST com Java 21, Spring Boot, Spring JDBC e Flyway. Registra movimentações de estoque com idempotência e impede que retiradas simultâneas consumam o mesmo saldo. |
-| [Reconciliador](projetos-java/reconciliador/) | Aplicação de linha de comando com Picocli e Apache Commons CSV. Concilia pagamentos com `BigDecimal`, identifica divergências e gera um relatório CSV. |
+| [Stock Ledger](https://github.com/rafixsftpsantos-png/stock-ledger) | API REST com Java 21, Spring Boot, Spring JDBC e Flyway. Registra movimentações de estoque com idempotência e impede que retiradas simultâneas consumam o mesmo saldo. |
+| [Reconciliador](https://github.com/rafixsftpsantos-png/reconciliador) | Aplicação de linha de comando com Picocli e Apache Commons CSV. Concilia pagamentos com `BigDecimal`, identifica divergências e gera um relatório CSV. |
 
 Os dois projetos incluem testes e exemplos de execução. [Ver a coleção Java](projetos-java/)
 
