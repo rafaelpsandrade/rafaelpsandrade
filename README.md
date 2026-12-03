@@ -1,12 +1,12 @@
 <h1 align="center">Rafael Andrade</h1>
-<p align="center"><strong>▶ Desenvolvimento de software · IA aplicada · Automação</strong></p>
+<p align="center"><strong>▶ Desenvolvimento de software · Aplicações web · Banco de dados</strong></p>
 <p align="center">
   <a href="#projetos-em-destaque">Projetos</a> ·
   <a href="#tecnologias-e-práticas">Tecnologias</a> ·
   <a href="#formação-complementar">Formação</a>
 </p>
 
-Este é meu portfólio de desenvolvimento de software. Aqui você encontra um projeto desenvolvido para um cliente e um trabalho acadêmico em equipe, com código, testes e apresentação disponíveis para consulta.
+Este é meu portfólio de desenvolvimento de software. Aqui você encontra o estudo de caso de um projeto para cliente e um trabalho acadêmico em equipe com código, testes e apresentação.
 
 ## Projetos em destaque
 
@@ -30,17 +30,29 @@ O [programa de exemplo](https://github.com/rafixsftpsantos-png/minilang-compilad
 
 </details>
 
-### FlowAct
+### FlowAct · Gestão de demandas de marketing
 
-Desenvolvi um piloto para organizar as demandas de uma equipe de marketing, da abertura de solicitações até o acompanhamento da produção e das aprovações. O trabalho incluiu cadastro de usuários, perfis de acesso e armazenamento em banco de dados.
+Desenvolvi um piloto web para centralizar as solicitações de marketing de um cliente e acompanhar o trabalho da entrada do pedido à entrega. O sistema reúne produção, aprovações, campanhas, despesas e indicadores em uma única interface.
 
-Para o portfólio, recriei o FlowAct em um cenário fictício com o layout da versão final. A demonstração permite alternar entre administração, gerência, equipe e solicitante para acompanhar o processo de ponta a ponta.
+#### O que implementei
 
-- **Produção e aprovações** · Briefing por tipo de solicitação, triagem, distribuição de tarefas por fase, revisão, entrega e confirmação.
-- **Controles operacionais** · Campanhas com orçamento, reservas, gastos e conferência. Assinaturas com solicitação, aprovação, pagamentos e alertas de renovação.
-- **Acesso e rastreabilidade** · Convites, confirmação simulada, permissões por perfil, notificações, auditoria e relatórios com exportação CSV.
+- **Portal de solicitações e produção** · Criei formulários com briefings por tipo de pedido, um quadro Kanban e listas com busca e filtros. A triagem define prioridade, prazo e responsável. As tarefas podem correr em paralelo na mesma fase, e o material só segue para aprovação quando as etapas obrigatórias são concluídas.
+- **Aprovações e controle financeiro** · Implementei pedidos de complemento, devolução para ajustes e confirmação de entrega. No financeiro, trabalhei com orçamento mensal, reserva de verba por campanha, controle de gastos, aprovação de aumentos e conferência para liberar o saldo. O módulo de assinaturas registra solicitações, renovações e pagamentos em um orçamento próprio.
+- **Acesso e acompanhamento** · Implementei cadastro por unidade, setor e cargo, convites por e-mail e aprovação de perfil. O sistema diferencia as permissões de administração, gerência, equipe e solicitante e registra as operações em históricos, notificações e auditoria. Os relatórios incluem filtros e exportação CSV.
 
-Abra **Roteiro da demo** para ver quais perfis usar em cada fluxo. As ações usam dados fictícios e ficam no navegador.
+#### Tecnologias, banco e publicação
+
+| Área | Aplicação no piloto |
+| --- | --- |
+| **Frontend · HTML, CSS e JavaScript** | Interface responsiva com navegação por perfil, painel de indicadores, formulários e integração com o SDK do Supabase. |
+| **Dados · PostgreSQL no Supabase** | Modelei 20 tabelas para estrutura organizacional, demandas e tarefas, campanhas, assinaturas e eventos. Usei chaves estrangeiras, índices, restrições e políticas de acesso por linha (RLS). As funções SQL chamadas por RPC validam transições, permissões e limites de orçamento no banco. |
+| **Autenticação · Supabase Auth** | Configurei confirmação de e-mail por SMTP e autenticação em dois fatores (TOTP) para administração e gerência. A liberação do acesso também depende de convite e aprovação do cadastro. A revogação interrompe novas operações, e o arquivamento preserva o histórico. |
+| **Deploy e domínio · Cloudflare Pages** | Publiquei o frontend por upload do pacote ZIP no ambiente de produção, em um subdomínio gerenciado `pages.dev` com HTTPS. Configurei cabeçalhos de segurança no arquivo `_headers`, incluindo uma política de segurança de conteúdo (CSP). |
+| **Verificação · SQL e navegador** | Os testes do piloto cobriram isolamento entre solicitantes, permissões, etapas de produção e limites financeiros. A entrega também registrou o primeiro cadastro e o acesso administrativo com MFA, além da verificação do deploy da atualização de cadastro. |
+
+#### Demonstração de portfólio
+
+Recriei o layout e os fluxos do piloto em uma versão independente, com dados fictícios salvos no navegador. Em **Roteiro da demo**, você pode trocar de perfil, acompanhar uma solicitação até a entrega e testar regras de produção, orçamento e acesso.
 
 [Arquivo da demonstração](https://github.com/rafixsftpsantos-png/rafixsftpsantos-png/blob/main/FlowAct-demo/index.html) · No GitHub, use **Download raw file** e abra o arquivo `index.html` no navegador.
 
@@ -58,7 +70,6 @@ Descreva o problema, o que você implementou e o resultado. Informe as tecnologi
 
 - **Python** · Projeto em equipe com interface de linha de comando, testes automatizados e documentação técnica.
 - **Java** · Formação complementar com exercícios e projetos de programação.
-- **IA aplicada** · Uso ferramentas de IA no desenvolvimento e na automação. No MiniLang, a equipe usou IA como apoio à organização da gramática, à revisão do código e à elaboração de testes e documentação.
 
 ## Formação complementar
 
